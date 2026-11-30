@@ -309,9 +309,14 @@
     if (persist) store.set('azzah:mood', mood);
   }
   setMood(root.getAttribute('data-mood'), { persist: false });   // chosen before first paint (saved choice or local time)
+  let moodShiftTimer = 0;
   $$('[data-mood-toggle]').forEach((b) => b.addEventListener('click', () => {
     const cur = root.getAttribute('data-mood');
     const next = MOODS[(MOODS.indexOf(cur) + 1) % MOODS.length];
+    // an open inner page fades its colours along with the lawn (pages.css, .mood-shift)
+    root.classList.add('mood-shift');
+    clearTimeout(moodShiftTimer);
+    moodShiftTimer = setTimeout(() => root.classList.remove('mood-shift'), 1300);
     setMood(next);
     announce(`Light set to ${MOOD_LABEL[next]}`);
   }));

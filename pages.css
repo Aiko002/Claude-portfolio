@@ -1,11 +1,15 @@
 /* ==========================================================================
    pages.css: the Gallery, Timeline, About, Papers, Field Notes and Playground pages
    (header photo + nav, cream body, footer) and the project / paper dialogs.
-   The simple pages (Socials, Hobbies, Contact) keep their styles in motion.css.
+   The simple pages (Socials, Hobbies, Contact) keep their styles in motion.css;
+   their Night colours are here too, with everyone else's (last section but one).
    ========================================================================== */
-.sp,.modal{
-  --g-primary:#4A6700; --g-ink:#1A1D14; --g-ink-2:#444939; --g-surface:#FAFAEC; --g-low:#F4F5E7; --g-cont:#EEEFE1;
-  --g-line:#C4C9B4; --g-line-soft:rgba(196,201,180,.6); --g-outline:#747967; --g-sec:#D7EAAF; --g-on-sec:#5A6A3B;
+/* every colour below the header photo is one of these, so the Night block at the end only swaps values */
+.page-layer,.modal-wrap{
+  --g-primary:#4A6700; --g-on-primary:#fff; --g-ink:#1A1D14; --g-ink-2:#444939; --g-surface:#FAFAEC; --g-card:#fff; --g-low:#F4F5E7; --g-cont:#EEEFE1;
+  --g-line:#C4C9B4; --g-line-soft:rgba(196,201,180,.6); --g-line-faint:rgba(196,201,180,.5); --g-line-strong:rgba(196,201,180,.7);
+  --g-outline:#747967; --g-sec:#D7EAAF; --g-on-sec:#5A6A3B; --g-hover-soft:rgba(244,245,231,.5);
+  --g-scrim:rgba(46,66,0,.55); --g-shadow:0 12px 32px -4px rgba(46,66,0,.22),0 4px 12px -2px rgba(46,66,0,.12); --g-photo:none;
   --serif:Playfair,Georgia,"Times New Roman",serif; --mono-f:"Source Code Pro",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 .sp .mono,.modal .mono{font-family:var(--mono-f);font-size:12px;line-height:16px;font-weight:400;font-variant-numeric:tabular-nums}
@@ -49,24 +53,24 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .btn{display:inline-flex;align-items:center;gap:4px;padding:8px 24px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:12px;line-height:16px;font-weight:300;
   letter-spacing:.3px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:opacity .15s ease-out,background-color .15s ease-out,color .15s ease-out}
 .btn--sm{padding:8px 16px}
-.btn--primary{background:var(--g-primary);color:#fff}
+.btn--primary{background:var(--g-primary);color:var(--g-on-primary)}
 .btn--primary:hover{opacity:.9}
-.btn--ghost{border-color:var(--g-line);background:#fff;color:var(--g-ink)}
+.btn--ghost{border-color:var(--g-line);background:var(--g-card);color:var(--g-ink)}
 .btn--ghost:hover{background:var(--g-cont)}
 .g-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-primary);text-decoration:none;white-space:nowrap;transition:opacity .15s ease-out}
 .g-link:hover{opacity:.75}
-.empty{border:1px solid var(--g-line);border-radius:6px;background:#fff;padding:32px;text-align:center}
+.empty{border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);padding:32px;text-align:center}
 .empty p{margin:0 0 8px;font-size:18px;line-height:24px}
 .text-btn{border:0;padding:0;background:none;font:inherit;font-size:12px;line-height:16px;font-weight:300;color:var(--g-primary);cursor:pointer}
 .text-btn:hover{text-decoration:underline}
 
 /* ---------- Gallery */
 .g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.g-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--g-line);border-radius:6px;background:#fff;overflow:hidden;transition:transform .15s ease-out}
+.g-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);overflow:hidden;transition:transform .15s ease-out}
 .g-card:hover{transform:translateY(-2px)}
 .g-card:has(.g-btn:focus-visible){outline:2px solid var(--g-primary);outline-offset:2px}
-.g-img{height:192px;background:var(--g-low);border-bottom:1px solid rgba(196,201,180,.5);overflow:hidden}
-.g-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out}
+.g-img{height:192px;background:var(--g-low);border-bottom:1px solid var(--g-line-faint);overflow:hidden}
+.g-img img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--g-photo);transition:transform .25s ease-out}
 .g-card:hover .g-img img{transform:scale(1.02)}
 .g-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px}
 .g-text{display:flex;flex-direction:column;gap:4px}
@@ -93,8 +97,8 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 /* ---------- About */
 .ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
 .ab-side{grid-column:span 4}
-.ab-card{border:1px solid var(--g-line);border-radius:6px;background:#fff;overflow:hidden}
-.ab-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.ab-card{border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);overflow:hidden}
+.ab-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:var(--g-photo)}
 .ab-who{padding:24px;border-top:1px solid var(--g-line-soft);display:flex;flex-direction:column;gap:4px}
 .ab-name{font-size:18px;line-height:24px;font-weight:400}
 .ab-role{font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
@@ -111,13 +115,13 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .pp-filters{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
 .pp-frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .pp-label{margin-right:4px;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
-.chip,.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;border-radius:999px;border:1px solid var(--g-line);background:#fff;color:var(--g-ink);
+.chip,.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-card);color:var(--g-ink);
   font:inherit;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;white-space:nowrap;cursor:pointer;
   transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
 .chip:hover{background:var(--g-cont)}
-.chip--year[aria-pressed="true"]{border-color:var(--g-primary);background:var(--g-primary);color:#fff}
+.chip--year[aria-pressed="true"]{border-color:var(--g-primary);background:var(--g-primary);color:var(--g-on-primary)}
 .chip--topic[aria-pressed="true"]{border-color:var(--g-sec);background:var(--g-sec);color:var(--g-on-sec)}
-.pill-btn:hover{border-color:var(--g-primary);background:var(--g-primary);color:#fff}
+.pill-btn:hover{border-color:var(--g-primary);background:var(--g-primary);color:var(--g-on-primary)}
 .pp-list{border-top:1px solid var(--g-line-soft);border-bottom:1px solid var(--g-line-soft)}
 .pp-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
 .pp-row+.pp-row{border-top:1px solid var(--g-line-soft)}
@@ -131,7 +135,7 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .pp-actions{display:flex;align-items:center;gap:8px;flex:none}
 
 /* ---------- Beyond the Code (achievements, right after the papers list) */
-.bc{margin-top:48px;display:flex;flex-direction:column;gap:24px;border:1px solid var(--g-line);border-radius:6px;background:#fff;padding:32px}
+.bc{margin-top:48px;display:flex;flex-direction:column;gap:24px;border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);padding:32px}
 .bc-head{display:flex;flex-direction:column;gap:8px}
 .bc-title{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px;color:var(--g-ink)}
 .bc-intro{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
@@ -151,12 +155,12 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .nt-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:24px 16px;border:0;background:none;font:inherit;color:var(--g-ink);text-align:left;cursor:pointer;
   transition:background-color .15s ease-out}
 .nt-item+.nt-item{border-top:1px solid var(--g-line-soft)}
-.nt-item:hover{background:rgba(244,245,231,.5)}
+.nt-item:hover{background:var(--g-hover-soft)}
 .nt-item[aria-pressed="true"]{background:var(--g-low)}
 .nt-item .mono{color:var(--g-ink-2)}
 .nt-ltitle{font-size:18px;line-height:24px;font-weight:400}
 .nt-ex{font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
-.nt-article{grid-column:span 7;border:1px solid var(--g-line);border-radius:6px;background:#fff;padding:32px}
+.nt-article{grid-column:span 7;border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);padding:32px}
 .nt-article .mono{color:var(--g-ink-2);margin-bottom:8px}
 .nt-article h2{margin:0 0 24px;font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px}
 .nt-body{display:flex;flex-direction:column;gap:16px}
@@ -164,7 +168,7 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 
 /* ---------- Playground */
 .pl{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.pl-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:1px solid var(--g-line);border-radius:6px;background:#fff;padding:32px}
+.pl-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:1px solid var(--g-line);border-radius:6px;background:var(--g-card);padding:32px}
 .pl-card .mono{margin-bottom:4px;color:var(--g-ink-2)}
 .pl-card h2{margin:0 0 8px;font-size:18px;line-height:24px;font-weight:400}
 .pl-card p{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
@@ -178,9 +182,10 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .pl-desc{font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;opacity:.8}
 .pl-preview{position:relative;height:176px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--g-line);border-radius:6px;overflow:hidden}
 .pl-sw{display:flex;align-items:flex-end;padding:16px}
-.pl-sw--cream{background:var(--g-surface)}
+.pl-sw--cream{background:#FAFAEC}
 .pl-sw--olive{background:#8DB33F}
 .pl-sw .mono{position:relative;z-index:1;margin:0}
+.pl-sw--cream .mono{color:#444939}
 .pl-sw--olive .mono{color:#fff}
 .pl-beam,.pl-grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pl-beam{transition:transform .15s}
@@ -191,23 +196,23 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 
 /* ---------- dialog (project / paper details) */
 .modal-wrap{position:fixed;inset:0;z-index:920;display:grid;place-items:center;padding:24px}
-.modal-scrim{position:absolute;inset:0;margin:0;padding:0;border:0;background:rgba(46,66,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);cursor:pointer}
+.modal-scrim{position:absolute;inset:0;margin:0;padding:0;border:0;background:var(--g-scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);cursor:pointer}
 .modal{position:relative;width:100%;max-width:672px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;
-  padding:32px;border:1px solid var(--g-line);border-radius:8px;background:#fff;color:var(--g-ink);
-  box-shadow:0 12px 32px -4px rgba(46,66,0,.22),0 4px 12px -2px rgba(46,66,0,.12)}
+  padding:32px;border:1px solid var(--g-line);border-radius:8px;background:var(--g-card);color:var(--g-ink);
+  box-shadow:var(--g-shadow)}
 .modal-x{position:absolute;top:16px;right:16px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--g-line-soft);
-  background:#fff;color:var(--g-ink-2);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+  background:var(--g-card);color:var(--g-ink-2);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
 .modal-x:hover{background:var(--g-cont);color:var(--g-ink)}
 .md{display:flex;flex-direction:column;gap:16px}
-.md-img{overflow:hidden;border:1px solid rgba(196,201,180,.7);border-radius:6px;background:var(--g-low)}
-.md-img img{display:block;width:100%;height:256px;object-fit:cover}
+.md-img{overflow:hidden;border:1px solid var(--g-line-strong);border-radius:6px;background:var(--g-low)}
+.md-img img{display:block;width:100%;height:256px;object-fit:cover;filter:var(--g-photo)}
 .md-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-right:32px}
 .md-head .mono{color:var(--g-ink-2);flex:none}
 .md-title{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px}
 .md-title--sm{font-size:24px;line-height:32px}
 .md-meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
 .md-text{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px}
-.md-checks{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid rgba(196,201,180,.5);display:flex;flex-direction:column;gap:4px}
+.md-checks{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--g-line-faint);display:flex;flex-direction:column;gap:4px}
 .md-checks li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
 .md-checks svg{flex:none;margin-top:2px;color:var(--g-primary)}
 .md-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:8px}
@@ -218,10 +223,10 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .md-tab{padding:6px 16px;border:0;border-radius:999px;background:var(--g-low);color:var(--g-ink);font:inherit;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;cursor:pointer;
   transition:background-color .15s ease-out,color .15s ease-out}
 .md-tab:hover{background:var(--g-cont)}
-.md-tab[aria-pressed="true"]{background:var(--g-primary);color:#fff}
+.md-tab[aria-pressed="true"]{background:var(--g-primary);color:var(--g-on-primary)}
 .md-panel{display:flex;flex-direction:column;gap:16px}
 .md-box{border:1px solid var(--g-line-soft);border-radius:6px;background:var(--g-surface);padding:16px}
-.md-box--code{display:flex;flex-direction:column;gap:8px;border-color:rgba(196,201,180,.7);background:var(--g-low)}
+.md-box--code{display:flex;flex-direction:column;gap:8px;border-color:var(--g-line-strong);background:var(--g-low)}
 .md-box p{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
 .md-box .md-abstract{line-height:1.625;color:var(--g-ink)}
 .md-repo{color:var(--g-primary)}
@@ -265,6 +270,32 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
   .pl-slider input{width:100%}
   .pl-card{padding:24px}
 }
+
+/* ---------- Night: the inner pages and dialogs go dark with the lawn (html[data-mood="night"]).
+   Built from the lawn's night colours: deep canopy teal, cream ink and a moonlit olive. Every text pair is WCAG AA.
+   Day and Golden hour use the values at the top of this file. */
+html[data-mood="night"] .page-layer,html[data-mood="night"] .modal-wrap{
+  --g-primary:#B6D681; --g-on-primary:#14240F; --g-ink:#ECEFE2; --g-ink-2:#AEBCB0; --g-surface:#0F1E20; --g-card:#152629; --g-low:#1B2E31; --g-cont:#22383B;
+  --g-line:#34494B; --g-line-soft:rgba(124,150,146,.28); --g-line-faint:rgba(124,150,146,.22); --g-line-strong:rgba(124,150,146,.4);
+  --g-outline:#7F918A; --g-sec:#2D4423; --g-on-sec:#D2E7AC; --g-hover-soft:rgba(34,56,59,.6);
+  --g-scrim:rgba(3,12,16,.68); --g-shadow:0 12px 32px -4px rgba(0,0,0,.5),0 4px 12px -2px rgba(0,0,0,.35);
+  --g-photo:brightness(.88) saturate(.95);   /* project photos and the portrait dim a little, like the header photo */
+  color-scheme:dark}                          /* dark scrollbars and form controls */
+/* the simple pages (Socials, Hobbies, Contact; styled in motion.css) borrow the same night colours */
+html[data-mood="night"] .page-layer{color:var(--g-ink)}
+html[data-mood="night"] .page-head{border-bottom-color:var(--g-line-soft)}
+html[data-mood="night"] .back,html[data-mood="night"] .pg-links a{background:var(--g-card);color:var(--g-ink);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+html[data-mood="night"] .pg-kicker{color:var(--g-primary)}
+html[data-mood="night"] .pg-intro,html[data-mood="night"] .pg-card p,html[data-mood="night"] .pg-list small{color:var(--g-ink-2)}
+html[data-mood="night"] .pg-card{background:var(--g-card);border-color:var(--g-line-soft)}
+html[data-mood="night"] .pg-list,html[data-mood="night"] .pg-list li{border-color:var(--g-line-soft)}
+
+/* While the mood changes (script.js sets .mood-shift for 1.3s), the page body fades to its new colours over the
+   same 1.2s as the lawn. The header photo already fades on its own, so it's left out. */
+html.mood-shift .page-layer,html.mood-shift .sp,html.mood-shift .sp-main *,html.mood-shift .sp-foot,html.mood-shift .sp-foot *,
+html.mood-shift .page-shell *,html.mood-shift .modal-wrap *{
+  transition:background-color var(--mood-t) var(--mood-ease),color var(--mood-t) var(--mood-ease),border-color var(--mood-t) var(--mood-ease),
+    box-shadow var(--mood-t) var(--mood-ease),filter var(--mood-t) var(--mood-ease)!important}
 
 /* ---------- reduced motion */
 @media (prefers-reduced-motion: reduce){

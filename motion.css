@@ -28,6 +28,7 @@ html[data-mood="night"]{
   --grass:#2D5A4B; --shade:#1C3A57; --dapple:#356656; --tuft:#27503F;
   --night-op:1; --fly-op:1;
   --canopy-shade:#0B2430;
+  --page-bg:#0D1A1C;   /* inner pages (and the zoom wash on the way in) turn dark too; see the Night block in pages.css */
   --sp-grade:sepia(0) saturate(.85) brightness(.62) hue-rotate(18deg);
 }
 html .lawn{--sx:3px;--sy:5px;--sc:rgba(40,66,14,.30);--rim:rgba(255,196,120,0);--rim-r:0px;--char-b:1;--leaf-b:1;--leaf-sc:rgba(30,50,10,.22)}

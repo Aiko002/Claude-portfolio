@@ -85,6 +85,25 @@ div.fig,div.fig .hit{cursor:default}   /* people without a link: hover only */
 .bubble svg{flex:none;width:1.23em;height:1.23em}
 .bubble::after{content:"";position:absolute;left:50%;top:100%;width:1.23em;height:.7em;margin-left:-.615em;background:rgba(255,255,255,.9);clip-path:polygon(0 0,100% 0,50% 100%)}
 .spot.is-open .bubble{opacity:1;visibility:visible;pointer-events:auto}
+/* ---------- the guitarist's talking bubble: types out his line on hover, keyboard focus or a tap (script.js).
+   --kx / --ky (set in index.html) = where its tail points, beside his face, as a % of his drawing (like --bx / --by).
+   Hidden with opacity only, so its aria-live text stays in the accessibility tree. */
+.talk{position:absolute;left:var(--kx);top:var(--ky);z-index:3;margin:0;translate:.75em -1.7em;transform-origin:-.75em 1.7em;
+  display:flex;flex-direction:column;gap:.3em;width:max-content;max-width:20em;padding:.72em 1.08em .78em;border-radius:1.08em;
+  font-size:var(--bub-font);line-height:1.3;text-align:left;
+  background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 10px 26px rgba(28,44,10,.22),0 2px 6px rgba(28,44,10,.08);color:#16210D;
+  opacity:0;pointer-events:none}
+.talk::before{content:"";position:absolute;right:100%;top:1.7em;width:.75em;height:1.1em;margin-top:-.55em;background:rgba(255,255,255,.92);clip-path:polygon(100% 0,100% 100%,0 50%)}
+.talk.is-on{opacity:1}
+.talk-line{display:block;white-space:nowrap;font-weight:600}
+.talk-line + .talk-line{font-weight:400;color:#33402A}
+.talk-rest{visibility:hidden}   /* letters not typed yet keep their space, so the bubble never changes size */
+@media (max-width: 599.98px) and (orientation: portrait){
+  .talk{font-size:12px;max-width:11.5em}
+  .talk-line{white-space:normal}
+}
+
 /* no hover on touch screens, so the bubbles simply stay up there */
 @media (max-width: 599.98px) and (orientation: portrait), (hover: none){
   .bubble{opacity:1;visibility:visible;pointer-events:auto}

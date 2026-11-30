@@ -130,6 +130,21 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 .pp-authors strong,.md-authors strong{font-weight:500;color:var(--g-ink)}
 .pp-actions{display:flex;align-items:center;gap:8px;flex:none}
 
+/* ---------- Beyond the Code (achievements, right after the papers list) */
+.bc{margin-top:48px;display:flex;flex-direction:column;gap:24px;border:1px solid var(--g-line);border-radius:6px;background:#fff;padding:32px}
+.bc-head{display:flex;flex-direction:column;gap:8px}
+.bc-title{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px;color:var(--g-ink)}
+.bc-intro{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
+.bc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:24px}
+.bc-item{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:24px;border-top:1px solid var(--g-line-soft)}
+.bc-icon{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--g-line-soft);border-radius:6px;background:var(--g-low);color:var(--g-primary);
+  transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.bc-item:hover .bc-icon{border-color:var(--g-sec);background:var(--g-sec);color:var(--g-on-sec)}
+.bc-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bc-name{margin:0;font-size:18px;line-height:24px;font-weight:400;color:var(--g-ink)}
+.bc-sub{margin:0;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
+.bc.is-pending .bc-item{opacity:0}   /* until it scrolls into view (views.js); never set with reduced motion */
+
 /* ---------- Field Notes */
 .nt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px}
 .nt-list{grid-column:span 5;display:flex;flex-direction:column;border-top:1px solid var(--g-line-soft);border-bottom:1px solid var(--g-line-soft)}
@@ -235,6 +250,9 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
   .tl-go{justify-content:flex-start}
   .ab-side,.ab-main{grid-column:1 / -1}
   .pp-row{flex-direction:column;align-items:flex-start}
+  .bc{margin-top:40px;padding:24px}
+  .bc-title{font-size:24px;line-height:32px}
+  .bc-grid{grid-template-columns:1fr}
   .modal-wrap{padding:16px}
   .modal{padding:24px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
   .md-img img{height:224px}
@@ -250,6 +268,6 @@ html.has-cursor input[type="range"]{cursor:pointer!important}
 
 /* ---------- reduced motion */
 @media (prefers-reduced-motion: reduce){
-  .g-card,.g-img img,.sp-back svg{transition:none}
+  .g-card,.g-img img,.sp-back svg,.bc-icon{transition:none}
   .g-card:hover,.g-card:hover .g-img img,.sp-back:hover svg{transform:none}
 }

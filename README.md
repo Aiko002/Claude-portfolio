@@ -45,6 +45,8 @@ Everything you'd want to edit is plain text in three files: `links.js`, `pages.j
 | My GitHub, LinkedIn, Instagram links or email | `links.js` | The four lines inside `window.AZZAH_LINKS`. Change only what's between the quotes. |
 | The About, Gallery (projects), Papers, Timeline, Field Notes or Playground page | `pages.js` | The block named `about:`, `projects:`, `research:`, `timeline:`, `blog:` or `playground:`. They hold sample text: replace it in place, keeping the field names. |
 | The Socials, Hobbies or Contact page | `pages.js` | The block named `socials:`, `hobbies:` or `contact:`. See "Editing a page" below. |
+| The "Beyond the Code." achievements (end of the Papers page) | `pages.js` | `achievements:` inside the `research:` block. One line per item: `{ icon: 'trophy', title: '…', subtitle: '…' }`. The icon names you can use are listed right above it. |
+| What the guitarist says when you hover him | `index.html` | `class="talk"`. Each line is a `<span class="talk-line" …>…</span>`; change the words between `>` and `</span>`. |
 | Page images (header photo, portrait, project thumbnails) | `images/` | Replace a file keeping its name, or point `image` / `photo` in `pages.js` at a new one. |
 | The nav words (Home · Gallery · Timeline) | `index.html` | `<ul class="nav">` for the lawn and `<ul class="sp-nav">` for the inner pages. Change the word between `>` and `</a>`. |
 | The "creative developer" pill | `index.html` | `class="tb-pill"` (twice: lawn and inner pages). |
@@ -205,7 +207,7 @@ The site is static, so there is nothing to build and any static host works.
   - Over four of them, a frosted speech bubble springs in above the head (stiffness 300, damping 22): GitHub, LinkedIn, Instagram and Contact. Nobody else shows anything.
   - Moving off the person closes the bubble after 150ms, which leaves time to move onto it and click it. Esc also closes it.
 - **Hover reactions:**
-  - Guitar person: strums, with floating notes.
+  - Guitar person: strums, with floating notes, and says hi: a bubble beside his face types out his line in step with a quick run of 3–6 cartoon voice blips (made live with Web Audio, quiet, and separate from the sound-effects button). Browsers block audio until the visitor clicks, taps or presses a key somewhere on the page, so the first hover before that is silent. Keyboard focus triggers it too, and screen readers hear the line once. With reduced motion the line appears whole instead of typing.
   - Reader: the book tilts and a page flips.
   - Sunhat: tips her hat.
   - Ball: squash-and-stretch bounce.
@@ -217,7 +219,7 @@ The site is static, so there is nothing to build and any static host works.
 - **Sun/moon button (top right):** cycles Day → Golden hour → Night over 1.2s. Golden hour brings warm grass and long diagonal orange-tinted shadows. Night brings teal grass, blue shadows, fireflies and a warm rim light on the characters. The choice is saved; first-time visitors get the mood that matches their local time of day.
 - **Nav and menu:** Home, Gallery and Timeline sit in the top bar of the lawn, next to the sun/moon button, the "creative developer" pill (the About page) and the hamburger. The hamburger (or the L key) opens the list view: the lawn blurs behind a dark scrim and every page appears as a two-column directory; the hamburger turns into an X to close it. Pages opened from the nav or menu fade in, and "Back to the lawn" zooms back out of that page's person (Timeline has none, so it just fades).
 - **Inner pages:** Gallery, Timeline, About, Papers, Field Notes and Playground share a header photo with the same nav; moving between them cross-fades only the title and body. Project and paper details open in a pop-up that springs in like the speech bubbles; Esc or the scrim closes it.
-- **Touch:** there's no hover on touch screens, so the four speech bubbles stay visible; tap a bubble or its person. Tapping anyone else plays their hover reaction for a moment. On phones held upright the lawn scrolls vertically and the nav moves into the hamburger. See "Screen sizes" for the other layouts.
+- **Touch:** there's no hover on touch screens, so the four speech bubbles stay visible; tap a bubble or its person. Tapping anyone else plays their hover reaction for a moment. The guitarist is the exception: tapping him makes him talk, and his GitHub bubble opens GitHub. On phones held upright the lawn scrolls vertically and the nav moves into the hamburger. See "Screen sizes" for the other layouts.
 - **Reduced motion:** loops, zooms and springs are switched off and only simple fades remain.
 - **Performance:**
   - Animations pause when the tab is hidden, the lawn is scrolled off screen, or an inner page is open.
@@ -229,3 +231,4 @@ To tune the animations:
 - Bubble spring: `spring(0.85, 1)` in `script.js`.
 - Zoom timings: `enterPage` / `exitPage` in `script.js`.
 - Loop speeds: the keyframes in `motion.css`.
+- The guitarist's talking: `BLIP_MS`, `BREATH_MS` and `BASE_HZ` (his voice pitch) in `script.js`; the blip's loudness is the `0.07` in `blip()`. Where his bubble sits: `--kx` / `--ky` on `class="talk"` in `index.html`.

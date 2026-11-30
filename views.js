@@ -16,6 +16,14 @@
     copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
     terminal: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>'),
     note: svg('<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
+    // Lucide icons (lucide.dev) for "Beyond the Code." — pages.js refers to them by these names
+    users: svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', 20, 1.75),
+    'heart-handshake': svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>', 20, 1.75),
+    trophy: svg('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', 20, 1.75),
+    'code-xml': svg('<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>', 20, 1.75),
+    'hand-heart': svg('<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>', 20, 1.75),
+    mic: svg('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>', 20, 1.75),
+    award: svg('<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>', 20, 1.75),
   };
 
   const el = (html) => {
@@ -207,7 +215,40 @@
       else if (t.dataset.paper) ui.openModal(paperModal(d.items[Number(t.dataset.paper)], t.dataset.tab, d, ui), { returnFocus: t });
     });
     draw();
+    if (d.achievements && d.achievements.items && d.achievements.items.length) node.appendChild(achievements(d.achievements, ui));
     return node;
+  }
+
+  /* ============================================================ Beyond the Code (achievements, after the papers) */
+  function achievements(a, ui) {
+    const { esc } = ui;
+    const node = el(`<section class="bc" aria-labelledby="bc-title">
+      <div class="bc-head">
+        <h2 class="bc-title" id="bc-title">${esc(a.title)}</h2>
+        ${a.intro ? `<p class="bc-intro">${esc(a.intro)}</p>` : ''}
+      </div>
+      <ul class="bc-grid">${a.items.map((it) => `
+        <li class="bc-item">
+          <span class="bc-icon">${ICON[it.icon] || ICON.award}</span>
+          <div class="bc-text"><h3 class="bc-name">${esc(it.title)}</h3><p class="bc-sub">${esc(it.subtitle || '')}</p></div>
+        </li>`).join('')}</ul>
+    </section>`);
+    revealOnView(node, node.querySelectorAll('.bc-item'), ui);
+    return node;
+  }
+
+  // The items rise in one after another (the same 6px fade as fadeIn) the first time the section scrolls into view.
+  function revealOnView(section, items, ui) {
+    if (ui.reduced() || !('IntersectionObserver' in window)) return;
+    section.classList.add('is-pending');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      section.classList.remove('is-pending');
+      items.forEach((n, i) => n.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, delay: i * 50, easing: ui.easeOut, fill: 'backwards' }));
+    }, { threshold: 0.15 });
+    io.observe(section);
   }
 
   /* ============================================================ Field Notes (blog) */

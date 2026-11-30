@@ -167,11 +167,46 @@
       osc.stop(t0 + 0.14);
     }
 
+    // One cartoon "speech" syllable for the talking guitarist: a square wave that slides down into its pitch,
+    // softened by a resonant low-pass so it sounds like a little voice. Kept quiet on purpose.
+    function blip(freq, t0) {
+      const osc = ctx.createOscillator();
+      const tone = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq * 1.22, t0);
+      osc.frequency.exponentialRampToValueAtTime(freq, t0 + 0.028);
+      tone.type = 'lowpass';
+      tone.frequency.value = 1600;
+      tone.Q.value = 4;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+      osc.connect(tone).connect(g).connect(master);
+      osc.start(t0);
+      osc.stop(t0 + 0.085);
+      // lets the caller call off a blip that hasn't started yet (one already sounding just finishes)
+      return { cancel() { if (ctx.currentTime < t0) { try { osc.stop(); } catch (e) { /* already ended */ } } } };
+    }
+
     const voices = { guitar, bounce, pop };
     return {
       get enabled() { return enabled; },
       setEnabled(on) { enabled = on; if (on) ensureContext(); },
-      unlock() { if (enabled) ensureContext(); },
+      // Create / resume the AudioContext. Only works inside a click, tap or key press; true once audio can play.
+      wake() {
+        try { return !!ensureContext() && ctx.state === 'running'; } catch (e) { return false; }
+      },
+      // The guitarist's voice: one blip, `delay` seconds from now on the audio clock. Plays whatever the effects
+      // toggle says (it is his line, not an effect), and quietly does nothing while the browser has audio locked.
+      // Returns a handle to cancel it, or null.
+      speak(freq, delay = 0) {
+        try {
+          if (!ctx) return null;
+          if (ctx.state !== 'running') { ctx.resume().catch(() => {}); return null; }
+          return blip(freq, ctx.currentTime + Math.max(0, delay));
+        } catch (e) { return null; /* audio unavailable: the bubble still types */ }
+      },
       play(name, { delay = 0, gap = 220 } = {}) {
         if (!enabled || !voices[name]) return;
         const now = performance.now();
@@ -199,7 +234,14 @@
   }
   setSound(store.get('azzah:sound') === 'on', { persist: false });   // off by default
   soundBtn.addEventListener('click', () => { setSound(!Sound.enabled); Sound.play('pop'); });
-  ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, () => Sound.unlock(), { once: true, capture: true }));
+  // Browsers keep audio locked until the visitor interacts, so create / resume the AudioContext on the first
+  // click, tap or key press anywhere (touch only counts once the finger lifts), then stop listening.
+  const WAKE_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+  function wakeAudio(e) {
+    if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+    if (Sound.wake()) WAKE_EVENTS.forEach((t) => window.removeEventListener(t, wakeAudio, true));
+  }
+  WAKE_EVENTS.forEach((t) => window.addEventListener(t, wakeAudio, { capture: true, passive: true }));
 
   /* ==================================================================== spring helper
    * Integrates a damped spring (mass 1) and returns linear-eased keyframe values,
@@ -274,6 +316,127 @@
     announce(`Light set to ${MOOD_LABEL[next]}`);
   }));
 
+  /* ==================================================================== the talking guitarist
+   * The person in the middle of the lawn says hi: a bubble beside his face types out his line, synced to a
+   * rapid run of 3–6 cartoon voice blips (Web Audio, no files). It starts whenever his spot activates
+   * (hover, keyboard focus, or a tap on touch screens, below) and goes away when it deactivates.
+   * The words are in index.html (class="talk"); screen readers get them in one go through aria-live. */
+  const Talk = (() => {
+    const spot = spotById('about');
+    const box = spot && $('.talk', spot);
+    if (!box) return { spot: null, duration: 0, start() {}, stop() {} };
+    const said = $('[data-talk-said]', box);
+    const lines = $$('[data-talk-line]', box).map((el) => {
+      const chars = Array.from(el.textContent.replace(/\s+/g, ' ').trim());
+      const typed = document.createElement('span');
+      const rest = document.createElement('span');
+      rest.className = 'talk-rest';
+      el.replaceChildren(typed, rest);
+      return { chars, typed, rest };
+    });
+    const fullText = lines.map((l) => l.chars.join('')).join(' ');
+    const BLIP_MS = 130;       // time per blip; the blip's share of letters types out during it
+    const BREATH_MS = 180;     // pause between the lines
+    const POP_MS = 140;        // let the bubble spring open before he starts talking
+    const BASE_HZ = 560;       // his voice; each blip wanders a few semitones around it
+    const LOOKAHEAD_MS = 120;  // blips are queued on the audio clock this far ahead, so a stuttering frame rate can't break the rhythm
+    let voices = [];
+    let raf = 0;
+    let liveTimer = 0;
+    let t0 = 0;
+    let plan = null;
+    let duration = 0;
+
+    const paint = (line, n) => {
+      line.typed.textContent = line.chars.slice(0, n).join('');
+      line.rest.textContent = line.chars.slice(n).join('');
+    };
+    lines.forEach((l) => paint(l, 0));
+
+    // 3–6 blips for the whole tagline, shared between the lines by length (at least one each).
+    function makePlan() {
+      const total = lines.reduce((n, l) => n + l.chars.length, 0) || 1;
+      const count = Math.max(lines.length, Math.min(6, Math.max(3, Math.round(total / 8))));
+      let left = count;
+      const blips = [];
+      const times = [];
+      let t = 0;
+      lines.forEach((line, i) => {
+        const linesAfter = lines.length - 1 - i;
+        const n = linesAfter ? Math.max(1, Math.min(left - linesAfter, Math.round(count * line.chars.length / total))) : left;
+        left -= n;
+        const at = [];
+        for (let b = 0; b < n; b++) {
+          const from = Math.round(b * line.chars.length / n);
+          const to = Math.round((b + 1) * line.chars.length / n);
+          const len = BLIP_MS + (Math.random() * 30 - 15);
+          const chunk = line.chars.slice(from, to).join('');
+          const semis = Math.random() * 5 - 2 + (chunk.includes('?') ? 3 : 0);   // a little lift on a question
+          blips.push({ at: t, hz: BASE_HZ * Math.pow(2, semis / 12) });
+          for (let k = from; k < to; k++) at.push(t + ((k - from) / Math.max(1, to - from)) * len);
+          t += len;
+        }
+        times.push(at);
+        if (linesAfter) t += BREATH_MS;
+      });
+      return { blips, times, end: t, next: 0, shown: lines.map(() => 0) };
+    }
+
+    function tick(now) {
+      const t = now - t0;
+      while (plan.next < plan.blips.length && plan.blips[plan.next].at <= t + LOOKAHEAD_MS) {
+        const b = plan.blips[plan.next++];
+        const v = Sound.speak(b.hz, (b.at - t) / 1000);
+        if (v) voices.push(v);
+      }
+      lines.forEach((line, i) => {
+        const at = plan.times[i];
+        let n = plan.shown[i];
+        while (n < at.length && at[n] <= t) n++;
+        if (n !== plan.shown[i]) { plan.shown[i] = n; paint(line, n); }
+      });
+      raf = t < plan.end ? requestAnimationFrame(tick) : 0;
+    }
+
+    function start() {
+      stop(true);
+      box.classList.add('is-on');
+      if (reduced()) {
+        box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+      } else {                                   // same spring as the speech bubbles, from the tail
+        const n = CARD_SPRING.values.length - 1;
+        box.animate(CARD_SPRING.values.map((v, i) => ({ transform: `scale(${v.toFixed(4)})`, offset: i / n })),
+          { duration: CARD_SPRING.duration, easing: 'linear' });
+        box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+      }
+      plan = makePlan();
+      // reduced motion: no typewriter, the whole line is there at once (he still says it)
+      if (reduced()) { lines.forEach((l, i) => { paint(l, l.chars.length); plan.shown[i] = l.chars.length; }); }
+      t0 = performance.now() + POP_MS;
+      raf = requestAnimationFrame(tick);
+      liveTimer = setTimeout(() => { said.textContent = fullText; }, 30);
+      duration = POP_MS + plan.end;
+    }
+
+    function stop(immediate = false) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      clearTimeout(liveTimer);
+      voices.forEach((v) => v.cancel());          // he stops mid-sentence when you leave
+      voices = [];
+      if (!box.classList.contains('is-on')) return;
+      said.textContent = '';
+      box.getAnimations().forEach((a) => a.cancel());
+      const done = () => { box.classList.remove('is-on'); lines.forEach((l) => paint(l, 0)); };
+      if (immediate) { done(); return; }
+      const a = box.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: reduced() ? 'scale(1)' : 'scale(.96)' }],
+        { duration: 120, easing: 'ease-in' });
+      a.onfinish = done;
+    }
+
+    return { spot, get duration() { return duration; }, start, stop };
+  })();
+
   /* ==================================================================== speech bubbles (desktop hover)
    * Only the four social people have a bubble. Everyone else still lifts and animates on hover.
    * The bubble sits above the person's head (CSS places it from --bx / --by) and springs in. */
@@ -314,6 +477,7 @@
     scene.classList.add('has-active');
     if (!isMobile()) openBubble(spot);
     if (sound) playOpen(spot.dataset.id);
+    if (spot === Talk.spot) Talk.start();
     prefetchPages();
   }
 
@@ -321,6 +485,7 @@
     if (!spot) return;
     spot.classList.remove('is-active');
     closeBubble(spot, immediate);
+    if (spot === Talk.spot) Talk.stop(immediate);
     if (activeSpot === spot) {
       activeSpot = null;
       scene.classList.remove('has-active');
@@ -359,6 +524,26 @@
       tapTimer = setTimeout(() => { if (activeSpot === spot) deactivate(spot); }, 1800);
     });
   });
+  // The guitarist is a link, so on touch screens a tap on him makes him talk instead (for the line plus a pause),
+  // and his GitHub bubble, always shown on touch screens, still opens GitHub. Tapping anywhere else hushes him.
+  if (Talk.spot) {
+    const talkFig = figOf(Talk.spot);
+    let lastPointer = '';
+    let talkTimer = 0;
+    document.addEventListener('pointerdown', (e) => {
+      lastPointer = e.pointerType;
+      if (e.pointerType !== 'mouse' && activeSpot === Talk.spot && !Talk.spot.contains(e.target)) deactivate(Talk.spot);
+    }, { capture: true, passive: true });
+    document.addEventListener('keydown', () => { lastPointer = ''; }, { capture: true, passive: true });
+    talkFig.addEventListener('click', (e) => {
+      if (lastPointer !== 'touch' && lastPointer !== 'pen') return;
+      if (e.target instanceof Element && e.target.closest('.bubble')) return;
+      e.preventDefault();
+      if (activeSpot === Talk.spot) Talk.start(); else activate(Talk.spot);
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(() => { if (activeSpot === Talk.spot) deactivate(Talk.spot); }, Talk.duration + 2400);
+    });
+  }
   // iOS Safari only applies :active (the little press feedback) when a touch listener exists
   document.addEventListener('touchstart', () => {}, { passive: true });
 

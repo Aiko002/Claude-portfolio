@@ -199,6 +199,22 @@ window.AZZAH_PAGES = {
         repo: 'azzah/deterministic-grid-snap',
       },
     ],
+    // "Beyond the Code." — shown right after the publications list on this page.
+    // One line per achievement. `icon` is a Lucide icon name (lucide.dev); the ones available are
+    // listed in views.js under ICON (users, heart-handshake, trophy, code-xml, hand-heart, mic, award).
+    // `intro` is optional: delete that line to hide it.
+    achievements: {
+      title: 'Beyond the Code.',
+      intro: 'A little bit of community, a little bit of competition, and everything in between.',
+      items: [
+        { icon: 'users', title: 'IEEE Ambassador', subtitle: '17.0' },
+        { icon: 'heart-handshake', title: 'HerCode', subtitle: 'Women in Tech · Organiser' },
+        { icon: 'trophy', title: 'DoraDAO', subtitle: '2nd Place · Mini Hackathon' },
+        { icon: 'code-xml', title: 'GSSoC', subtitle: 'Open-source Contributor' },
+        { icon: 'hand-heart', title: 'Volunteering', subtitle: 'NGO Volunteer' },
+        { icon: 'mic', title: 'Alytens', subtitle: 'Webinar Guest Speaker' },
+      ],
+    },
   },
 
   timeline: {

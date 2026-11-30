@@ -3,8 +3,8 @@
  * Keep the quotes and the comma at the end of each line.
  */
 window.AZZAH_LINKS = {
-  github: 'https://github.com/your-username',
-  linkedin: 'https://www.linkedin.com/in/your-username',
-  instagram: 'https://www.instagram.com/your-username',
-  email: 'you@example.com',
+  github: 'https://github.com/Aiko002', 
+  linkedin: 'https://linkedin.com/in/azzah-mallick-6192b21b0/',
+  instagram: 'https://www.instagram.com/pennynot_so_wise',
+  email: 'mazzah70@gmail.com',
 };

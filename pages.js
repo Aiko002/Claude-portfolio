@@ -16,15 +16,18 @@ window.AZZAH_PAGES = {
   about: {
     view: 'about',
     title: 'About Azzah',
-    subtitle: 'Full-stack creative developer crafting calm, sunlit software tools and spatial interfaces.',
+    subtitle: 'Full-stack developer · Product builder · Research enthusiast',
     photo: 'images/azzah-avatar.jpg',
     photoAlt: 'Portrait of Azzah at a sunlit wooden desk',
     name: 'Azzah',
-    role: 'Creative Developer & Spatial UI Researcher',
-    heading: 'Building calm, sunny software',
+    role: "I build software to fix life's little annoyances.",
+    heading: "Can we build it? Yes, we can.",
     paragraphs: [
-      'I design and engineer browser-native tools that feel tactile, legible, and unhurried. My work sits at the intersection of spatial interfaces, WebGL/SVG graphics, and local-first reading environments.',
-      'Whether sketching infinite canvas primitives in Rust/WASM, tuning procedural paper-grain shaders, or writing mellow acoustic patches in Web Audio, I care deeply about warm contrast, deterministic interaction, and interfaces that leave room to breathe.',
+      "Hi! I'm Azzah. I'm a full-stack developer.",
+      "But I'm not JUST a developer. I work across the entire product lifecycle, from figuring out what needs to exist to designing how it looks, building how it works, and getting it into people's hands. From product identity and branding to the actual engineering, I enjoy being involved in the entire process.",
+      "My work spans web applications, browser and editor extensions, data pipelines, and technical research. And some of these projects have found their way to real users.",
+      "Research has been another constant. I've explored authentication protocols, organisational digital footprints, disaster communication, and healthcare digital twins, with three research papers across different areas of computer science.",
+      "I graduated with a Bachelor of Technology in Computer Science from Amity University Noida in 2026. I'm based in India, and outside of work, I'm super into cats. :)"
     ],
     columns: [
       ['Areas of focus', 'Spatial canvases, Web Audio synthesis, typography tooling, local-first IndexedDB storage, and procedural shaders.'],

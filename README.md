@@ -12,7 +12,7 @@ characters/           the lawn's illustrated people (WebP layers: base + the par
 images/               header photo, portrait and project thumbnails used by those pages
 styles.css            layout for every screen size (phones, tablets, laptops, PCs), speech bubbles and menu
 motion.css            all animation: moods, idle loops, hover reactions, entrance, list view, transitions, reduced motion
-script.js             motion and interaction: zoom page transitions, spring bubbles and pop-ups, entrance, moods, cursor, sound
+script.js             motion and interaction: zoom page transitions, spring bubbles and pop-ups, entrance, moods, sound
 favicon.svg, apple-touch-icon.png, og-image.jpg
 ```
 

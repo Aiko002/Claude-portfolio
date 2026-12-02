@@ -37,7 +37,6 @@
 
   // phones held upright get the tall scrolling lawn (keep in sync with the phone block in styles.css)
   const mqMobile = window.matchMedia('(max-width: 599.98px) and (orientation: portrait)');
-  const mqFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isMobile = () => mqMobile.matches;
   const reduced = () => mqReduced.matches;
@@ -1050,75 +1049,6 @@
       updatePause();
     }, { threshold: 0 }).observe(scene);
   }
-
-  /* ==================================================================== spring-smoothed cursor */
-  const cursor = $('.cursor');
-  const ring = $('.cursor-ring', cursor);
-  const label = $('.cursor-label', cursor);
-  let cursorOn = false;
-  const pos = { x: -100, y: -100 };
-  const target = { x: -100, y: -100 };
-  const vel = { x: 0, y: 0 };
-  const STIFFNESS = 0.16;
-  const DAMPING = 0.72;
-  let raf = 0;
-
-  function step() {
-    const snap = reduced();
-    ['x', 'y'].forEach((k) => {
-      if (snap) { pos[k] = target[k]; vel[k] = 0; return; }
-      vel[k] = (vel[k] + (target[k] - pos[k]) * STIFFNESS) * DAMPING;
-      pos[k] += vel[k];
-    });
-    cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-    const moving = Math.abs(vel.x) + Math.abs(vel.y) > 0.05 || Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.1;
-    raf = moving ? requestAnimationFrame(step) : 0;
-  }
-  function setCursorMode(mode, text) {
-    cursor.classList.toggle('is-hot', mode === 'hot');
-    cursor.classList.toggle('is-link', mode === 'link');
-    if (mode === 'hot') {
-      label.textContent = text;
-      ring.style.width = Math.max(48, Math.ceil(label.scrollWidth)) + 'px';
-    } else {
-      ring.style.width = '';
-    }
-  }
-  function enableCursor(on) {
-    cursorOn = on;
-    root.classList.toggle('has-cursor', on);
-    if (!on) cursor.classList.remove('is-visible');
-  }
-  enableCursor(mqFinePointer.matches);
-  mqFinePointer.addEventListener('change', (e) => enableCursor(e.matches));
-
-  document.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    target.x = e.clientX;
-    target.y = e.clientY;
-    if (!cursorOn) return;
-    if (!cursor.classList.contains('is-visible')) { pos.x = target.x; pos.y = target.y; cursor.classList.add('is-visible'); }
-    if (!raf) raf = requestAnimationFrame(step);
-  }, { passive: true });
-  document.addEventListener('pointerover', (e) => {
-    if (!cursorOn || e.pointerType === 'touch') return;
-    const t = e.target instanceof Element ? e.target : null;
-    if (!t) return;
-    const fig = t.closest('.fig');
-    if (fig && fig.dataset.label && !isMobile() && !pageOpen) setCursorMode('hot', fig.dataset.label);
-    else if (t.closest('input, textarea, select')) cursor.classList.remove('is-visible');
-    else {
-      cursor.classList.add('is-visible');
-      setCursorMode(t.closest('a[href], button, label, summary') ? 'link' : 'dot');
-    }
-  });
-  root.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-  window.addEventListener('blur', () => cursor.classList.remove('is-visible'));
-  document.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') { cursor.classList.remove('is-visible'); return; }
-    cursor.classList.add('is-press');
-  });
-  document.addEventListener('pointerup', () => cursor.classList.remove('is-press'));
 
   /* ==================================================================== start */
   playIntro();

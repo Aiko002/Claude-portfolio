@@ -15,7 +15,6 @@
 .sp .mono,.modal .mono{font-family:var(--mono-f);font-size:12px;line-height:16px;font-weight:400;font-variant-numeric:tabular-nums}
 .sp .sep,.modal .sep{color:var(--g-outline)}
 .sp-main :focus-visible,.modal :focus-visible{outline:2px solid var(--g-primary);outline-offset:2px}
-html.has-cursor input[type="range"]{cursor:pointer!important}
 
 /* ---------- frame */
 .sp{min-height:100%;display:flex;flex-direction:column;background:var(--g-surface);color:var(--g-ink)}

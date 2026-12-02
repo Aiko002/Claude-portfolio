@@ -32,6 +32,10 @@
     return t.content.firstElementChild;
   };
   const dotted = (items, esc) => items.map((x) => `<span>${esc(x)}</span>`).join('<span class="sep" aria-hidden="true">·</span>');
+  // Text fields that can be one paragraph or a list of them.
+  const paras = (x) => [].concat(x || []);
+  // The check-mark list in the pop-ups (project highlights, a paper's Focus). Pass already-escaped strings.
+  const checks = (items) => (items && items.length ? `<ul class="md-checks">${items.map((h) => `<li>${ICON.check}<span>${h}</span></li>`).join('')}</ul>` : '');
 
   // A button whose label briefly confirms the copy, then returns.
   function copyButton(btn, getText, doneLabel, ui) {
@@ -54,22 +58,34 @@
   };
 
   /* ============================================================ Gallery (projects) */
+  // Optional closing section of a project pop-up (Onextap's brand work). A group shows once it has images.
+  function showcase(s, esc) {
+    const groups = (s.items || []).filter((g) => g.images && g.images.length);
+    return `<h3 class="md-title md-title--sm">${esc(s.title)}</h3>
+      ${s.intro ? `<p class="md-text">${esc(s.intro)}</p>` : ''}
+      ${groups.map((g) => `<h4 class="g-title">${esc(g.title)}</h4>${g.images.map((im) =>
+        `<div class="md-img"><img src="${esc(im.image)}" alt="${esc(im.alt || '')}" width="960" height="717" decoding="async"></div>`).join('')}`).join('')}`;
+  }
+
   function projectModal(p, ui) {
     const { esc } = ui;
     const node = el(`<div class="md">
       <div class="md-img"><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="960" height="717" decoding="async"></div>
-      <div class="md-head"><h2 class="md-title" id="modal-title">${esc(p.title)}</h2><span class="mono">${esc(p.year)}</span></div>
-      <p class="md-meta">${dotted(p.tags, esc)}<span class="sep" aria-hidden="true">·</span><span class="mono">${esc(p.repo)}</span></p>
-      <p class="md-text">${esc(p.details)}</p>
-      <ul class="md-checks">${p.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul>
+      <div class="md-head"><h2 class="md-title" id="modal-title">${esc(p.title)}</h2><span class="mono">${esc(p.year || '')}</span></div>
+      <p class="md-meta">${dotted(p.tags, esc)}${p.repo ? `<span class="sep" aria-hidden="true">·</span><span class="mono">${esc(p.repo)}</span>` : ''}</p>
+      ${p.stats && p.stats.length ? `<p class="md-meta"><span class="mono">${p.stats.map(esc).join(' · ')}</span></p>` : ''}
+      ${paras(p.summary).concat(paras(p.details)).map((t) => `<p class="md-text">${esc(t)}</p>`).join('')}
+      ${checks((p.highlights || []).map(esc))}
+      ${p.showcase ? showcase(p.showcase, esc) : ''}
       <div class="md-actions">
-        <button type="button" class="btn btn--ghost btn--sm" data-copy>${ICON.code}<span data-label aria-live="polite">Copy GitHub URL</span></button>
+        ${p.repo
+          ? `<a class="btn btn--ghost btn--sm" href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${ICON.code}<span>View on GitHub</span></a>`
+          : '<span></span>'}
         ${p.action
           ? `<button type="button" class="btn btn--primary" data-go="${esc(p.action[1])}"><span>${esc(p.action[0])}</span>${ICON.arrow}</button>`
           : '<button type="button" class="btn btn--primary" data-done><span>Done reading</span></button>'}
       </div>
     </div>`);
-    copyButton(node.querySelector('[data-copy]'), () => `https://github.com/${p.repo}`, 'Repository URL copied', ui);
     const goBtn = node.querySelector('[data-go]');
     if (goBtn) goBtn.addEventListener('click', () => leaveTo(ui, goBtn.dataset.go));
     const done = node.querySelector('[data-done]');
@@ -109,6 +125,14 @@
   }
 
   /* ============================================================ About (also "creative developer") */
+  // "Branding and graphics" under "What I do": logo and brand cards, shown once an item has an image.
+  function branding(b, esc) {
+    const items = (b && b.items ? b.items : []).filter((it) => it.image);
+    return items.length ? `<section class="ab-intro"><h2>${esc(b.title)}</h2><div class="g-grid">${items.map((it) => `
+      <div class="ab-card"><img src="${esc(it.image)}" alt="${esc(it.alt || '')}" width="720" height="720" decoding="async">
+        <div class="ab-who"><span class="ab-name">${esc(it.title)}</span><span class="ab-role">${esc(it.subtitle || '')}</span></div></div>`).join('')}</div></section>` : '';
+  }
+
   function about(d, ui) {
     const { esc } = ui;
     return el(`<div class="ab">
@@ -121,6 +145,7 @@
       <div class="ab-main">
         <section class="ab-intro"><h2>${esc(d.heading)}</h2>${d.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
         <section class="ab-cols">${d.columns.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</section>
+        ${branding(d.branding, esc)}
         <div class="ab-actions">${d.actions.map(([label, id, primary]) => primary
           ? `<a class="btn btn--primary" href="#/${esc(id)}"><span>${esc(label)}</span>${ICON.arrow}</a>`
           : `<a class="btn btn--ghost" href="#/${esc(id)}"><span>${esc(label)}</span></a>`).join('')}</div>
@@ -130,13 +155,17 @@
 
   /* ============================================================ Papers & Publications */
   const authorsHtml = (paper, me, esc) => paper.authors.map((a) => (a === me ? `<strong>${esc(a)}</strong>` : esc(a))).join(', ');
+  // "topic · tags · venue year", leaving out whatever a paper doesn't have.
+  const paperTags = (p) => [p.topic, ...(p.tags || []), [p.venue, p.year].filter(Boolean).join(' ')].filter(Boolean);
+  const readLink = (p, esc, cls) => (p.url ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener"><span>Read paper</span>${ICON.arrow}</a>` : '');
 
   function paperModal(paper, tab, d, ui) {
     const { esc } = ui;
-    const TABS = [['abstract', 'PDF Abstract'], ['cite', 'BibTeX Cite'], ['code', 'Code & Artifact']];
+    // [id, label, shown?]: the Cite and Code tabs only appear when the paper has a bibtex / repo
+    const TABS = [['abstract', 'PDF Abstract', true], ['cite', 'BibTeX Cite', paper.bibtex], ['code', 'Code & Artifact', paper.repo]].filter((t) => t[2]);
     const node = el(`<div class="md">
       <div class="md-paper-head">
-        <div class="mono md-kicker">${esc(paper.year)} · ${esc(paper.venue)} · ${esc(paper.topic)} · ${esc(paper.pages)} pages</div>
+        <div class="mono md-kicker">${paperTags(paper).concat(paper.pages ? [`${paper.pages} pages`] : []).map(esc).join(' · ')}</div>
         <h2 class="md-title md-title--sm" id="modal-title">${esc(paper.title)}</h2>
         <p class="md-authors">${authorsHtml(paper, d.me, esc)}</p>
       </div>
@@ -157,10 +186,12 @@
           <div class="md-end"><button type="button" class="btn btn--primary btn--sm" data-copy>${ICON.terminal}<span data-label aria-live="polite">Copy git clone</span></button></div>`;
         copyButton(panel.querySelector('[data-copy]'), () => `git clone https://github.com/${paper.repo}.git`, 'Clone command copied!', ui);
       } else {
-        panel.innerHTML = `<div class="md-box"><p class="md-abstract">${esc(paper.abstract)}</p></div>
-          <div class="md-row"><span class="mono md-muted">Preprint PDF · ${esc(paper.pages)} pp.</span>
-            <button type="button" class="btn btn--primary btn--sm" data-copy>${ICON.copy}<span data-label aria-live="polite">Copy citation note</span></button></div>`;
-        copyButton(panel.querySelector('[data-copy]'), () => `${paper.title} (${paper.year}, ${paper.venue})\n\n${paper.abstract}`, 'Copied summary', ui);
+        const where = [paper.year, paper.venue].filter(Boolean).join(', ');
+        panel.innerHTML = `<div class="md-box md">${paras(paper.abstract).map((t) => `<p class="md-abstract">${esc(t)}</p>`).join('')}</div>
+          ${checks((paper.highlights || []).map(esc))}
+          <div class="md-row">${paper.pages ? `<span class="mono md-muted">Preprint PDF · ${esc(paper.pages)} pp.</span>` : '<span></span>'}
+            <div class="md-end">${readLink(paper, esc, 'btn btn--ghost btn--sm')}<button type="button" class="btn btn--primary btn--sm" data-copy>${ICON.copy}<span data-label aria-live="polite">Copy citation note</span></button></div></div>`;
+        copyButton(panel.querySelector('[data-copy]'), () => `${paper.title}${where ? ` (${where})` : ''}\n\n${paras(paper.abstract).join('\n\n')}`, 'Copied summary', ui);
       }
     };
     node.querySelector('.md-tabs').addEventListener('click', (e) => {
@@ -173,8 +204,9 @@
 
   function papers(d, ui) {
     const { esc } = ui;
-    const years = Array.from(new Set(d.items.map((p) => p.year))).sort((a, b) => b.localeCompare(a));
-    const topics = d.topics || Array.from(new Set(d.items.map((p) => p.topic)));
+    const visible = d.items.map((p, i) => [p, i]).filter(([p]) => p.title);   // a paper without a title stays hidden
+    const years = Array.from(new Set(visible.map(([p]) => p.year).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+    const topics = d.topics || Array.from(new Set(visible.map(([p]) => p.topic)));
     let year = 'all';
     let topic = 'all';
     const chips = (kind, values, allLabel) => [['all', allLabel], ...values.map((v) => [v, v])]
@@ -190,18 +222,19 @@
     const draw = () => {
       node.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.year === year)));
       node.querySelectorAll('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
-      const shown = d.items.map((p, i) => [p, i]).filter(([p]) => (year === 'all' || p.year === year) && (topic === 'all' || p.topic === topic));
+      const shown = visible.filter(([p]) => (year === 'all' || p.year === year) && (topic === 'all' || p.topic === topic));
       holder.innerHTML = shown.length ? `<section class="pp-list" aria-label="Publications list">${shown.map(([p, i]) => `
         <article class="pp-row">
           <div class="pp-info">
-            <span class="mono">${esc(p.year)} · ${esc(p.venue)} · ${esc(p.topic)}</span>
+            <span class="mono">${paperTags(p).map(esc).join(' · ')}</span>
             <h2 class="pp-title"><button type="button" data-paper="${i}" data-tab="abstract">${esc(p.title)}</button></h2>
             <p class="pp-authors">${authorsHtml(p, d.me, esc)}</p>
           </div>
           <div class="pp-actions">
             <button type="button" class="pill-btn" data-paper="${i}" data-tab="abstract">${ICON.pdf}<span>PDF</span></button>
-            <button type="button" class="pill-btn" data-paper="${i}" data-tab="cite">${ICON.quote}<span>Cite</span></button>
-            <button type="button" class="pill-btn" data-paper="${i}" data-tab="code">${ICON.code}<span>Code</span></button>
+            ${p.bibtex ? `<button type="button" class="pill-btn" data-paper="${i}" data-tab="cite">${ICON.quote}<span>Cite</span></button>` : ''}
+            ${p.repo ? `<button type="button" class="pill-btn" data-paper="${i}" data-tab="code">${ICON.code}<span>Code</span></button>` : ''}
+            ${readLink(p, esc, 'g-link')}
           </div>
         </article>`).join('')}</section>`
         : `<div class="empty"><p>No publications match the current filters.</p><button type="button" class="text-btn" data-reset>Reset all filters</button></div>`;

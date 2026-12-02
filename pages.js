@@ -29,10 +29,24 @@ window.AZZAH_PAGES = {
       "Research has been another constant. I've explored authentication protocols, organisational digital footprints, disaster communication, and healthcare digital twins, with three research papers across different areas of computer science.",
       "I graduated with a Bachelor of Technology in Computer Science from Amity University Noida in 2026. I'm based in India, and outside of work, I'm super into cats. :)"
     ],
+    // "What I do": [heading, text]
     columns: [
-      ['Areas of focus', 'Spatial canvases, Web Audio synthesis, typography tooling, local-first IndexedDB storage, and procedural shaders.'],
-      ['Outside the editor', 'Playing fingerstyle acoustic guitar on sunlit lawns, sketching UI ideas in paper notebooks, and befriending neighborhood cats.'],
+      ['Product development', 'Ideas are nice. Working products are better. I build full-stack applications and MVPs, handling everything from the initial concept and interface to backend development and deployment.'],
+      ['Extensions & developer tools', 'Small improvements to everyday workflows. I’ve built tools for job applications and code navigation, with a particular interest in making repetitive tasks less tedious.'],
+      ['Data & automation', 'Working with data doesn’t have to mean endless spreadsheets. I build pipelines, automate reporting and turn raw information into something people can actually use.'],
+      ['Research & technical exploration', 'I enjoy investigating how things work, evaluating technologies and exploring solutions to problems in cybersecurity, networking and emerging technologies.'],
     ],
+    // "Branding and graphics": logo and brand cards under "What I do".
+    // Put the files in images/ (square images work best) and set `image` and `alt` on each item.
+    // Items without an image are left out, and the whole section stays hidden until one has an image.
+    branding: {
+      title: 'Branding and graphics',
+      items: [
+        { title: 'HerCode', subtitle: 'Logo', image: '', alt: '' },          // TODO: HerCode community logo, e.g. image: 'images/hercode-logo.png'
+        { title: 'Onextap', subtitle: 'Logo', image: '', alt: '' },          // TODO: Onextap logo
+        { title: 'Onextap', subtitle: 'Brand identity', image: '', alt: '' }, // TODO: Onextap branding (logo variations, brand colours, typography)
+      ],
+    },
     // [label, page id, primary?]
     actions: [['Browse Projects', 'projects', true], ['Read Papers', 'research'], ['Say hello', 'contact']],
   },
@@ -41,43 +55,70 @@ window.AZZAH_PAGES = {
     view: 'gallery',
     title: 'Projects',
     subtitle: 'Selected web tools, playful experiments, and sunny interfaces crafted between 2023 and 2026.',
+    // `summary` is the headline on the card (and the first line of the pop-up). `details` can be one paragraph or a list.
+    // Optional: `stats` (shown under the tags), `repo` ('owner/name', shows "View on GitHub"), `action`, `showcase`.
     items: [
       {
-        title: 'Sunspot Park Map', year: '2026', tags: ['WebGL', 'GeoJSON', 'React'],
-        image: 'images/project-sunspot.jpg', alt: 'Sunspot Park Map interface preview',
-        summary: 'Interactive top-down park topography explorer that tracks dappled shade, sunny picnic lawns, and quiet walking paths throughout the day.',
-        details: 'Built on a custom WebGL contour shader over municipal GeoJSON elevation data, Sunspot models solar azimuth against canopy polygons in real time so visitors can find warm grass or cool oak shade at any hour.',
-        highlights: [
-          'Real-time solar shadow projection at 60fps across 14,000 canopy polygons',
-          'Zero-tile vector contour rendering with smooth zoom interpolation',
-          'Accessible keyboard trail navigation and audio-cued landmark descriptions',
+        title: 'Onextap', year: '', // TODO: add the year
+        tags: ['Product development', 'SaaS', 'Job board and Browser extension'],
+        stats: ['700+ installs', '8 active users'],
+        image: 'images/project-sunspot.jpg', alt: 'Onextap interface preview', // TODO: replace with an Onextap image (this is a sample picture)
+        summary: 'Job applications shouldn’t feel like filling out the same form a hundred times. And you shouldn’t have to fight the ATS system.',
+        details: [
+          'Every job application asks for the same information. Your name, experience, education, links. The only thing that changes is where the form decides to hide it.',
+          'Onextap brings job discovery and application autofill into one place. I built a browser extension that reads application forms, maps fields to a saved user profile and fills them in with a click. It also uses generative AI to draft personalised answers and cover letters, leaving users in control of what gets submitted.',
+          'The product includes a job board, profile management, authentication and a backend that ties everything together. It supports major application platforms including Greenhouse, Workday, Lever and Ashby.',
+          'I also designed the product’s identity from scratch: logo, colour palette, typography and interface. Basically, if it needed to exist for Onextap to become a product, I probably had my hands in it.',
         ],
-        repo: 'azzah/sunspot-park-map',
+        highlights: [
+          'Built with: JavaScript, Node.js, OAuth, generative AI.',
+          'My role: Product conceptualisation, brand identity, UI/UX, frontend and backend development.',
+        ],
+        // Shown at the end of the pop-up. Each group appears once it has images: { image: 'images/….png', alt: '…' }
+        showcase: {
+          title: 'A little more than just code.',
+          intro: 'I wanted Onextap to have an identity of its own, not just another dashboard with a logo attached to it.',
+          items: [
+            { title: 'Brand identity', images: [] }, // TODO: images: Logo variations · Brand colours · Typography · Visual language
+            { title: 'Product design', images: [] }, // TODO: images: Dashboard · Browser extension · Application interface
+            { title: 'Under the hood', images: [] }, // TODO: images: Architecture · Field mapping · Authentication · AI integration
+          ],
+        },
       },
       {
-        title: 'Lawn Synth Studio', year: '2025', tags: ['Web Audio', 'Canvas', 'TypeScript'],
-        image: 'images/project-synth.jpg', alt: 'Lawn Synth Studio interface preview',
-        summary: 'Warm polyphonic browser synthesizer inspired by afternoon acoustic sessions in the park, with tactile dials and an organic oscilloscope.',
-        details: 'Uses an AudioWorklet-backed warm low-pass filter bank and gentle tape saturation to produce mellow Rhodes-like chords and plucked acoustic harmonics right in the browser.',
-        highlights: [
-          'Custom Web Audio worklet with soft-clipping botanical warmth',
-          '16-step deterministic sequencer with swing and chord presets',
-          'Try an interactive playable mini-synth in the Playground section',
+        title: 'Chicken Nugget', year: '', // TODO: add the year
+        tags: ['Developer tooling', 'VS Code extension'],
+        stats: ['100+ users'],
+        image: 'images/project-synth.jpg', alt: 'Chicken Nugget interface preview', // TODO: replace with a Chicken Nugget image (this is a sample picture)
+        summary: 'Searching your code shouldn’t be the hardest part of writing it.',
+        details: [
+          'VS Code has a built-in search, but sometimes you want a little more control over how you search and how your editor looks.',
+          'Chicken Nugget is an extension I built to make both a little easier. It adds keyword search with regular expression support, letting developers look for specific classes, variables, objects and other elements across their code.',
+          'It also gives you control over your editor’s appearance, with preset and custom themes, alongside personalised syntax highlighting. You can change the colours of individual syntax elements without having to redesign your entire environment.',
+          'A small tool, built around two things developers spend a lot of time doing: finding code and looking at it.',
         ],
-        repo: 'azzah/lawn-synth-studio',
-        action: ['Open in Playground', 'playground'],
+        highlights: [
+          'Built with: JavaScript, VS Code Extension API.',
+          'My role: Concept, extension development, search functionality and customisation features.',
+        ],
+        repo: '', // TODO: the Chicken Nugget repository as 'owner/name'; "View on GitHub" appears once it's set
       },
       {
-        title: 'Folio Type Specimen', year: '2025', tags: ['Typography', 'CSS', 'Tooling'],
-        image: 'images/project-folio.jpg', alt: 'Folio Type Specimen interface preview',
-        summary: 'Editorial typography specimen workbench for testing serif display pairings, optical sizing, baseline grids, and tabular numeral rhythm.',
-        details: 'Created while refining the Playfair and Poppins typographic scale used across this portfolio. Lets designers inspect line-height ratios, measure widths, and contrast pairings live.',
-        highlights: [
-          'Live baseline grid overlay and optical tracking calculator',
-          'One-click CSS custom property token export',
-          'WCAG AA contrast verification across warm paper surfaces',
+        title: 'SSH Attack Analytics', year: '', // TODO: add the year
+        tags: ['Cybersecurity', 'Data engineering', 'Security analytics'],
+        image: 'images/project-folio.jpg', alt: 'SSH Attack Analytics interface preview', // TODO: replace with an SSH Attack Analytics image (this is a sample picture)
+        summary: 'A honeypot can tell you who’s knocking. The logs tell you a lot more.',
+        details: [
+          'A honeypot collects activity from attackers probing exposed systems. The problem is that raw logs are noisy, unstructured and not particularly useful when you’re trying to understand what’s happening.',
+          'I worked on a pipeline that takes this raw activity and turns it into something worth analysing.',
+          'The system ingests SSH honeypot logs, cleans and normalises the data, and stores it in PostgreSQL. Splunk dashboards make it easier to explore attack frequency, source locations and recurring patterns.',
+          'I also developed correlation rules to identify meaningful activity and used the findings to inform defensive rules.',
+          'The idea was to move beyond collecting attack data and actually make sense of it.',
         ],
-        repo: 'azzah/folio-type-specimen',
+        highlights: [
+          'Built with: Python, PostgreSQL, Splunk.',
+          'My role: Data ingestion, preprocessing, database integration, dashboard development and security analysis.',
+        ],
       },
       {
         title: 'Marginalia Reader', year: '2024', tags: ['Local-first', 'IndexedDB', 'UI'],
@@ -124,51 +165,46 @@ window.AZZAH_PAGES = {
   research: {
     view: 'papers',
     title: 'Papers & Publications',
-    subtitle: 'Research notes, peer-reviewed papers, and open-source implementations on spatial interfaces.',
-    topics: ['Spatial UI', 'Systems', 'Graphics', 'Tooling'],
+    subtitle: 'Not everything starts with a product. Some things start with a question that refuses to go away. My research spans cryptography, cybersecurity and computer networking. I’ve worked on authentication protocols, organisational digital exposure and resilient communication systems.',
+    topics: ['Cryptography', 'Cybersecurity', 'Computer networking', 'Tooling', 'Spatial UI'],
     me: 'Azzah',      // this author is shown in bold
+    // The tag line reads: topic · tags · venue year. `abstract` can be one paragraph or a list.
+    // Optional: `url` (shows "Read paper"), `pages`, `bibtex` (Cite tab) and `repo` (Code tab). A paper without a `title` is hidden.
     items: [
       {
-        year: '2025', venue: 'ACM CHI', topic: 'Spatial UI', pages: 12,
-        title: 'Calm Interfaces in Spatial Canvases',
-        authors: ['Azzah', 'Maya Lin', 'Rohan Patel'],
-        abstract: 'We examine how progressive disclosure, low-saturation organic canvases, and spatial landmarks reduce cognitive load compared to dense toolbar-driven interfaces. Across a 36-participant study, spatial hotspot metaphors improved recall by 31% while lowering self-reported visual fatigue.',
-        bibtex: `@inproceedings{azzah2025calm,
-  title={Calm Interfaces in Spatial Canvases},
-  author={Azzah and Lin, Maya and Patel, Rohan},
-  booktitle={Proceedings of the CHI Conference on Human Factors in Computing Systems},
-  year={2025},
-  publisher={ACM}
-}`,
-        repo: 'azzah/chi25-calm-canvases',
+        year: '2025', venue: 'IEEE ICCCMLA', topic: 'Cryptography', tags: ['Authentication'],
+        title: 'Low Friction Dual Layer Password Authentication Protocol',
+        authors: ['Azzah'], // TODO: add co-authors, if any
+        abstract: [
+          'Security and usability don’t always get along. Adding more authentication steps can improve protection, but it can also make the experience unnecessarily complicated.',
+          'This paper explores a dual-layer password authentication protocol designed to introduce an additional layer of security while keeping the authentication process low-friction.',
+        ],
+        highlights: ['Focus: Authentication protocol design and balancing security with usability.'],
+        url: '', // TODO: link to the paper ("Read paper" appears once it's set)
       },
       {
-        year: '2024', venue: 'ACM UIST', topic: 'Systems', pages: 10,
-        title: 'Reactive Layout Primitives for Flatland',
-        authors: ['Azzah', 'Kenji Sato'],
-        abstract: 'Flatland introduces a declarative constraint kernel compiled to WebAssembly that decouples spatial card positioning from viewport resize jitter. We demonstrate sub-2ms incremental constraint solving for multi-thousand-node collaborative boards.',
-        bibtex: `@inproceedings{azzah2024flatland,
-  title={Reactive Layout Primitives for Flatland},
-  author={Azzah and Sato, Kenji},
-  booktitle={Proceedings of the ACM Symposium on User Interface Software and Technology (UIST)},
-  year={2024},
-  publisher={ACM}
-}`,
-        repo: 'azzah/uist24-flatland-primitives',
+        year: '2026', venue: 'JIMS', topic: 'Cybersecurity', tags: ['Attack surface assessment'],
+        title: 'Risk-Oriented Framework for Organisational Digital Footprint',
+        authors: ['Azzah'], // TODO: add co-authors, if any
+        abstract: [
+          'An organisation’s digital footprint extends beyond the assets it actively manages. Public-facing infrastructure, exposed services and overlooked digital assets can all introduce security risks.',
+          'This research explores a risk-oriented framework for assessing organisational digital footprints, with an emphasis on identifying exposure, evaluating potential risks and prioritising remediation.',
+        ],
+        highlights: ['Focus: Digital asset visibility, risk assessment and exposure management.'],
+        url: '', // TODO: link to the paper ("Read paper" appears once it's set)
       },
       {
-        year: '2023', venue: 'SIGGRAPH', topic: 'Graphics', pages: 4,
-        title: 'Paper-Grain Shaders in Browser CSS',
-        authors: ['Azzah'],
-        abstract: 'This technical note presents an analytical procedural noise formulation expressible both as a 28-line GLSL fragment shader and as a composited SVG feTurbulence filter, achieving tactile archival paper grain and animated botanical canopy shadows with negligible GPU overhead.',
-        bibtex: `@inproceedings{azzah2023papergrain,
-  title={Paper-Grain Shaders in Browser CSS},
-  author={Azzah},
-  booktitle={SIGGRAPH Talks},
-  year={2023},
-  publisher={ACM}
-}`,
-        repo: 'azzah/papergrain-shaders',
+        year: '', venue: '', // TODO: year and venue, if published
+        topic: 'Computer networking', tags: ['LoRa mesh', 'Disaster communication'],
+        title: '', // TODO: exact title of the ABOT disaster communication paper. This paper stays hidden until it has a title.
+        authors: ['Azzah'], // TODO: add co-authors, if any
+        abstract: [
+          'When conventional communication infrastructure fails during a disaster, the ability to exchange information becomes critical.',
+          'This research explores an infrastructure-free communication approach using LoRa mesh networking to relay distress signals and GPS-based survivor locations between nodes.',
+          'The work investigates routing strategies under varying infrastructure damage conditions, comparing classical approaches with learning-based routing through simulation.',
+        ],
+        highlights: ['Focus: Decentralised communication, adaptive routing and disaster-resilient networks.'],
+        url: '', // TODO: link to the paper ("Read paper" appears once it's set)
       },
       {
         year: '2023', venue: 'ACM Hypertext', topic: 'Tooling', pages: 8,
@@ -205,14 +241,14 @@ window.AZZAH_PAGES = {
     // `intro` is optional: delete that line to hide it.
     achievements: {
       title: 'Beyond the Code.',
-      intro: 'A little bit of community, a little bit of competition, and everything in between.',
+      intro: 'I’ve always enjoyed being part of communities, contributing to initiatives, and getting involved in things outside my usual work.',
       items: [
         { icon: 'users', title: 'IEEE Ambassador', subtitle: '17.0' },
-        { icon: 'heart-handshake', title: 'HerCode', subtitle: 'Women in Tech · Organiser' },
-        { icon: 'trophy', title: 'DoraDAO', subtitle: '2nd Place · Mini Hackathon' },
-        { icon: 'code-xml', title: 'GSSoC', subtitle: 'Open-source Contributor' },
-        { icon: 'hand-heart', title: 'Volunteering', subtitle: 'NGO Volunteer' },
-        { icon: 'mic', title: 'Alytens', subtitle: 'Webinar Guest Speaker' },
+        { icon: 'heart-handshake', title: 'HerCode', subtitle: 'Community Organiser · Women in Tech' },
+        { icon: 'trophy', title: 'DoraDAO', subtitle: 'Second Place · Mini Hackathon (ExitScript)' },
+        { icon: 'code-xml', title: 'GSSoC', subtitle: 'Contributor · GirlScript Summer of Code' },
+        { icon: 'hand-heart', title: 'Volunteering', subtitle: 'NGO Volunteer' }, // TODO: NGO name (copy: "Volunteer – [NGO name]")
+        { icon: 'mic', title: 'Alytens', subtitle: 'Guest Speaker · Seminar' }, // TODO: confirm role (copy: "[Participation/role] – Alytens Seminar"; kept "Guest Speaker" from the old "Webinar Guest Speaker")
       ],
     },
   },
@@ -309,10 +345,11 @@ window.AZZAH_PAGES = {
     ],
   },
   contact: {
-    color: '#3E9B4F', kicker: 'Contact', title: 'Say hello',
-    intro: '[Your availability]. The fastest way to reach me is email.',
+    color: '#3E9B4F', kicker: 'Contact', title: 'Have something in mind?',
+    intro: 'A product idea, a workflow that needs fixing, a dataset that needs making sense of, or a problem you haven’t figured out yet?',
     blocks: [
-      { type: 'links', heading: 'Reach me', items: [[LINKS.email || 'Email', 'mailto:' + (LINKS.email || '')], ['LinkedIn', LINKS.linkedin || '#']] },
+      { type: 'text', text: 'I’m always interested in building something useful.' },
+      { type: 'links', heading: 'Reach me', items: [['Let’s talk', 'mailto:' + (LINKS.email || '')], ['LinkedIn', LINKS.linkedin || '#']] },
     ],
   },
 };

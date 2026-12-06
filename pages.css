@@ -148,6 +148,116 @@
 .bc-sub{margin:0;font-size:12px;line-height:16px;font-weight:300;letter-spacing:.3px;color:var(--g-ink-2)}
 .bc.is-pending .bc-item{opacity:0}   /* until it scrolls into view (views.js); never set with reduced motion */
 
+/* ---------- Gallery as plots on the lawn: a wooden number stake, grass along each plot's base,
+   the canopy branch hanging in at the top-right and the picnic cat peeking over the last line of grass.
+   Colours, tufts and motion are the lawn's own (motion.css): --tuft/--grass by mood, swayPerson, tailIdle, leafSway. */
+.page-layer{--turf:var(--tuft)}
+.sp{overflow-x:clip}   /* the branch reaches the window's edge */
+.g-lawn{position:relative;   /* the lawn's three-stroke tufts as repeating masks: sparse and uneven, like the landing page */
+  --tufts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='12'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 11l-3-7M18 11V3M22 11l3-7'/%3E%3Cpath d='M92 11l-2-5M95 11V5M98 11l2-5'/%3E%3C/g%3E%3C/svg%3E");
+  --tufts-wide:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='12'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 11l-3-7M34 11V3M38 11l3-7'/%3E%3Cpath d='M120 11l-2-5M123 11V5M126 11l2-5'/%3E%3Cpath d='M176 11l-3-7M180 11V2M184 11l3-7'/%3E%3C/g%3E%3C/svg%3E")}
+.g-lawn > .g-grid{row-gap:56px}
+.g-lawn .g-card{overflow:visible}            /* so the stake can poke out; the photo keeps the rounded top */
+.g-lawn .g-img{border-radius:5px 5px 0 0}
+.g-card.is-pending{opacity:0}                /* until it scrolls into view (views.js); never set with reduced motion */
+.plot-stake{position:absolute;left:16px;top:-26px;z-index:2;overflow:visible;pointer-events:none;transform-origin:50% 100%;rotate:-6deg;
+  filter:drop-shadow(var(--sx) var(--sy) 0 var(--sc)) brightness(var(--char-b))}
+.plot-stake text{font-family:var(--mono-f);font-size:11px;font-weight:500;letter-spacing:.5px;fill:#3B2A1E}
+.g-card:has(.g-btn:focus-visible) .plot-stake{animation:signSway 1.1s ease-in-out infinite}
+.plot-turf{position:absolute;left:12px;right:12px;bottom:-2px;z-index:2;height:12px;pointer-events:none;background-color:var(--turf);
+  -webkit-mask:var(--tufts) repeat-x 0 100% / 150px 12px;mask:var(--tufts) repeat-x 0 100% / 150px 12px}
+.g-branch{position:absolute;z-index:3;top:-80px;right:calc((100% - 100vw) / 2);width:122px;height:112px;overflow:visible;pointer-events:none;
+  filter:drop-shadow(6px 9px 4px var(--leaf-sc)) brightness(var(--leaf-b))}
+.g-ground{position:relative;height:56px;margin-top:4px;pointer-events:none}
+.g-ground::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:12px;background-color:var(--turf);
+  -webkit-mask:var(--tufts-wide) repeat-x 0 100% / 230px 12px;mask:var(--tufts-wide) repeat-x 0 100% / 230px 12px}
+.g-cat{position:absolute;left:6px;bottom:4px;width:96px;height:56px;overflow:hidden;
+  filter:drop-shadow(var(--sx) var(--sy) 0 var(--sc)) brightness(var(--char-b))}
+.g-cat img{display:block}
+.g-cat-head{position:absolute;left:6px;bottom:-9px;width:33px;height:32px}
+.g-cat-tail{position:absolute;left:36px;bottom:-26px;width:46px;height:32px;transform-origin:5px 9px;rotate:-62deg}
+.g-cat-tail img{width:46px;height:32px;transform-origin:10.9% 28.1%;animation:tailIdle 4.6s ease-in-out infinite}
+@keyframes signSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
+
+/* ---------- Little marks I've made (the logos, after the projects): each on a wooden garden sign in a patch of lawn */
+.mk{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.mk-head{display:flex;flex-direction:column;gap:8px;max-width:576px}
+.mk-title{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:36px;color:var(--g-ink)}
+.mk-intro{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
+.mk-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:48px 80px}   /* two items: centred, no empty grid */
+.mk-item{width:264px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mk.is-pending .mk-item{opacity:0}
+.mk-sign{display:flex;flex-direction:column;align-items:center;margin:0 0 12px;padding:8px 8px 0;border:0;border-radius:12px;background:none;color:inherit;font:inherit;
+  cursor:zoom-in;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sp-main .mk-sign:focus-visible{outline-offset:6px}
+/* idle: the characters' slow sway (paused on hover, like them); hover: a quick wobble on top */
+.mk-sway{display:block;transform-origin:50% 100%;animation:swayPerson 5.2s ease-in-out infinite alternate;
+  filter:drop-shadow(var(--sx) var(--sy) 0 var(--sc)) brightness(var(--char-b))}
+.mk-wobble{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+.mk-board{position:relative;z-index:1;display:block;width:224px;padding:12px;border:2px solid #4A2E1C;border-radius:10px;
+  background:repeating-linear-gradient(180deg,transparent 0 11px,rgba(122,74,38,.13) 11px 12px),linear-gradient(#E6BA82,#D9A66B);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(74,46,28,.16)}
+.mk-board::before,.mk-board::after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#4A2E1C}   /* nails */
+.mk-board::before{left:5px}
+.mk-board::after{right:5px}
+.mk-face{display:block;aspect-ratio:4/3;padding:12px;border:1.5px solid rgba(74,46,28,.4);border-radius:6px;background:#FAFAEC;overflow:hidden}
+.mk-face > img,.lb-art > img{display:block;width:100%;height:100%;object-fit:contain}
+.mk-post{display:block;margin-top:-8px}
+.mk-grass{position:relative;z-index:1;display:block;margin-top:-15px;overflow:visible}
+.mk-mound{fill:var(--grass)}
+.mk-tufts{stroke:var(--tuft)}
+.mk-name{margin:0;font-size:18px;line-height:24px;font-weight:400;color:var(--g-ink)}
+.mk-for,.mk-idea{margin:0;font-size:14px;line-height:20px;font-weight:300;letter-spacing:.1px;color:var(--g-ink-2)}
+.mk-idea{color:var(--g-ink)}
+.mk-hint{margin:4px 0 0;color:var(--g-ink-2)}
+@media (hover:hover){
+  .mk-sign:hover{transform:scale(1.04)}
+  .mk-sign:hover .mk-sway{animation-play-state:paused}
+  .mk-sign:hover .mk-wobble{animation:signSway 1.1s ease-in-out infinite}
+  .g-card:hover .plot-stake{animation:signSway 1.1s ease-in-out infinite}
+}
+.mk-sign:focus-visible{transform:scale(1.04)}
+.mk-sign:focus-visible .mk-sway{animation-play-state:paused}
+.mk-sign:focus-visible .mk-wobble{animation:signSway 1.1s ease-in-out infinite}
+
+/* Onextap: the card's front and back sit apart, then slide together (hover or focus on the sign, or the pop-up) with the
+   mood button's overshoot. join "side": edges meet; join "stack": one lands on the other. */
+.mk-pieces{position:relative;display:block;width:100%;height:100%;--pw:44%;--rest:calc(50% + 9px);--join:50%;--join-s:1;
+  filter:drop-shadow(0 2px 3px rgba(46,66,0,.18))}
+.mk-pieces[data-join="stack"]{--join:0%;--join-s:1.2}
+.mk-piece{position:absolute;left:50%;top:50%;width:var(--pw);margin-left:calc(var(--pw) / -2);translate:0 -50%;
+  transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.mk-piece > img{display:block;width:100%;height:auto}
+.mk-piece--a{transform:translateX(calc(-1 * var(--rest))) rotate(-7deg)}
+.mk-piece--b{transform:translateX(var(--rest)) rotate(6deg)}
+.mk-pieces.is-joined .mk-piece--a{transform:translateX(calc(-1 * var(--join))) scale(var(--join-s))}
+.mk-pieces.is-joined .mk-piece--b{transform:translateX(var(--join)) scale(var(--join-s))}
+@media (hover:hover){
+  .mk-sign:hover .mk-piece--a{transform:translateX(calc(-1 * var(--join))) scale(var(--join-s))}
+  .mk-sign:hover .mk-piece--b{transform:translateX(var(--join)) scale(var(--join-s))}
+}
+.mk-sign:focus-visible .mk-piece--a{transform:translateX(calc(-1 * var(--join))) scale(var(--join-s))}
+.mk-sign:focus-visible .mk-piece--b{transform:translateX(var(--join)) scale(var(--join-s))}
+
+/* a logo file that isn't there yet: plainly a placeholder (dashed, hatched, labelled) */
+.mk-missing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;padding:6px;
+  border:1.5px dashed #8F8168;border-radius:6px;background:repeating-linear-gradient(-45deg,rgba(143,129,104,.1) 0 6px,transparent 6px 12px);color:#5C5240;text-align:center}
+.mk-missing-name{font-size:14px;line-height:18px;font-weight:500}
+.sp .mk-missing .mono,.modal .mk-missing .mono{font-size:10px;line-height:12px;letter-spacing:.4px;text-transform:uppercase}
+.mk-piece > .mk-missing{height:auto;aspect-ratio:1.586;background-color:#fff}
+.mk-piece .mk-missing-name{font-size:12px;line-height:14px}
+
+/* the logo pop-up: light and dark side by side */
+.modal:has(.lb){max-width:880px}
+.lb-panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lb-pane{margin:0;display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--g-line);border-radius:6px}
+.lb-pane--light{background:#FAFAEC;color:#444939}
+.lb-pane--dark{background:#1A1D14;color:#C9CCBD}
+.lb-pane figcaption{text-align:center}
+.lb-art{display:block;aspect-ratio:4/3}
+.lb-pane--dark .mk-missing{border-color:#8F8670;color:#D9D2BF;background:repeating-linear-gradient(-45deg,rgba(217,210,191,.08) 0 6px,transparent 6px 12px)}
+.lb-pane--dark .mk-piece > .mk-missing{background-color:#26291E}
+
 /* ---------- Field Notes */
 .nt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px}
 .nt-list{grid-column:span 5;display:flex;flex-direction:column;border-top:1px solid var(--g-line-soft);border-bottom:1px solid var(--g-line-soft)}
@@ -257,6 +367,9 @@
   .bc{margin-top:40px;padding:24px}
   .bc-title{font-size:24px;line-height:32px}
   .bc-grid{grid-template-columns:1fr}
+  .g-lawn > .g-grid{row-gap:48px}
+  .g-branch{top:-72px;width:98px;height:90px}
+  .mk-title{font-size:24px;line-height:32px}
   .modal-wrap{padding:16px}
   .modal{padding:24px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
   .md-img img{height:224px}
@@ -268,6 +381,9 @@
   .pl-slider{flex-direction:column;align-items:flex-start;gap:4px}
   .pl-slider input{width:100%}
   .pl-card{padding:24px}
+  .mk-list{flex-direction:column;align-items:center}   /* the signs stack */
+  .lb-panes{grid-template-columns:1fr}
+  .lb-pane{padding:16px}
 }
 
 /* ---------- Night: the inner pages and dialogs go dark with the lawn (html[data-mood="night"]).
@@ -288,6 +404,9 @@ html[data-mood="night"] .pg-kicker{color:var(--g-primary)}
 html[data-mood="night"] .pg-intro,html[data-mood="night"] .pg-card p,html[data-mood="night"] .pg-list small{color:var(--g-ink-2)}
 html[data-mood="night"] .pg-card{background:var(--g-card);border-color:var(--g-line-soft)}
 html[data-mood="night"] .pg-list,html[data-mood="night"] .pg-list li{border-color:var(--g-line-soft)}
+/* grass on the dark page: the lawn's night tufts are too dark to see on it, so lift them a little */
+html[data-mood="night"] .page-layer{--turf:#4F7D5F}
+html[data-mood="night"] .mk-tufts{stroke:#4F7D5F}
 
 /* While the mood changes (script.js sets .mood-shift for 1.3s), the page body fades to its new colours over the
    same 1.2s as the lawn. The header photo already fades on its own, so it's left out. */
@@ -300,4 +419,8 @@ html.mood-shift .page-shell *,html.mood-shift .modal-wrap *{
 @media (prefers-reduced-motion: reduce){
   .g-card,.g-img img,.sp-back svg,.bc-icon{transition:none}
   .g-card:hover,.g-card:hover .g-img img,.sp-back:hover svg{transform:none}
+  /* no sways, wags or springs: the signs, stakes, branch and cat hold still; Onextap's sides just appear together */
+  .mk-sway,.mk-wobble,.plot-stake,.g-cat-tail img,.g-branch *{animation:none!important}
+  .mk-sign,.mk-piece{transition:none}
+  .mk-sign:hover,.mk-sign:focus-visible{transform:none}
 }

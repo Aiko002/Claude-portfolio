@@ -160,6 +160,37 @@ window.AZZAH_PAGES = {
         action: ['Try in Playground', 'playground'],
       },
     ],
+    // "Little marks I’ve made.": the logos, at the end of this page, each on a little garden sign.
+    // Clicking a sign opens it large on a light and a dark background. Add a logo by copying an item.
+    // Put the files in images/logos/ and set `src`. Until a file is set (or if the path is wrong) a marked placeholder shows.
+    //   name · for (one line on what it's for) · idea (one honest line about the idea; left out while empty)
+    //   image: { src, alt, srcOnDark }   one file. `srcOnDark` is optional: a version made for dark backgrounds.
+    //   pieces: [front, back]            two files that complete the logo when put together (hover or click to join them);
+    //                                    each is { src, srcOnDark } like `image`. `alt` on the item describes them joined.
+    //   join: 'side'                     the two meet edge to edge, or 'stack': one lies on top of the other.
+    marks: {
+      title: 'Little marks I’ve made.',
+      subtitle: 'Two logos, drawn for things I cared about.',
+      items: [
+        {
+          name: 'HerCode',
+          for: 'For HerCode, a women-in-tech community I help organise.',
+          idea: 'Just half of a woman’s face and a square bracket, the kind you use in code.',
+          image: { src: '', alt: 'HerCode logo: half of a woman’s face beside a square code bracket' }, // TODO: add the file, e.g. src: 'images/logos/hercode.png'
+        },
+        {
+          name: 'Onextap',
+          for: 'For Onextap, the job-application tool I built.',
+          idea: '', // TODO: one honest line about what the Onextap logo represents
+          alt: 'Onextap logo: the front and back of the card put together',
+          pieces: [
+            { src: '', alt: 'Front of the Onextap card' }, // TODO: add the front, e.g. src: 'images/logos/onextap-front.png'
+            { src: '', alt: 'Back of the Onextap card' },  // TODO: add the back, e.g. src: 'images/logos/onextap-back.png'
+          ],
+          join: 'side', // TODO: check against the real files: 'side' if the halves meet edge to edge, 'stack' if one lies over the other
+        },
+      ],
+    },
   },
 
   research: {

@@ -1,5 +1,5 @@
-/* Azzah — layouts for the Gallery (projects), Timeline, About, Papers, Field Notes (blog) and Playground pages,
- * plus the project and paper detail dialogs. Loaded lazily together with pages.js, which holds all the words.
+/* Azzah — layouts for the Gallery (projects, ending with the "Little marks" logos), Timeline, About, Papers,
+ * Field Notes (blog) and Playground pages, plus the project, paper and logo dialogs. Loaded lazily together with pages.js, which holds all the words.
  * Each view receives its page data and `ui` from script.js: { esc, go, openModal, closeModal, copy, reduced, easeOut }.
  */
 (() => {
@@ -93,10 +93,28 @@
     return node;
   }
 
+  // Each project is a plot on the lawn: a wooden stake with its number, grass along its base (pages.css).
+  const stake = (n) => `<svg class="plot-stake" viewBox="0 0 44 52" width="44" height="52" aria-hidden="true" focusable="false">
+    <path d="M19,20 H25 V44 L22,50.5 L19,44 Z" fill="#C48A55" stroke="#4A2E1C" stroke-width="1.3" stroke-linejoin="round"/>
+    <rect x="2" y="2" width="40" height="22" rx="4" fill="#E6BA82" stroke="#4A2E1C" stroke-width="1.3"/>
+    <path d="M7,7.5 h9 M28,20 h9" stroke="#B98350" stroke-width="1" stroke-linecap="round"/>
+    <text x="22" y="17.4" text-anchor="middle">${String(n).padStart(2, '0')}</text></svg>`;
+  // The tree branch from the lawn's canopy (same leaves, colours and sway), hanging in over the top-right edge.
+  const LEAF = (x, y, r, s, c, i) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path class="leaf" style="--i:${i}" d="M0,0 C12,-13 32,-13 44,0 C32,13 12,13 0,0 Z" fill="${c}"/></g>`;
+  const BRANCH = `<svg class="g-branch" viewBox="1326 136 122 112" width="122" height="112" aria-hidden="true" focusable="false"><g class="sway-b">
+    <path d="M1452,147 Q1410,170 1372,210" stroke="#3F6A1C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    ${[[1372, 210, 140, 1, '#4E7A23'], [1390, 192, 100, 1.1, '#5E8A2B'], [1405, 180, 165, 0.9, '#6E9C32'], [1420, 168, 80, 1, '#3F6A1C'],
+      [1436, 158, 130, 0.95, '#7FAD3A'], [1380, 200, 190, 0.85, '#4E7A23'], [1446, 180, 110, 1, '#5E8A2B']].map((l, i) => LEAF(...l, i + 1)).join('')}</g></svg>`;
+  // Where the plots end: a line of grass with the picnic cat peeking over it, tail going.
+  const GROUND = `<div class="g-ground" aria-hidden="true"><span class="g-cat">
+      <span class="g-cat-tail"><img src="characters/picnic-tail.webp" alt="" width="46" height="32"></span>
+      <img class="g-cat-head" src="characters/picnic-cathead.webp" alt="" width="33" height="32"></span></div>`;
+
   function gallery(d, ui) {
     const { esc } = ui;
-    const node = el(`<div class="g-grid">${d.items.map((p, i) => `
+    const node = el(`<div class="g-lawn">${BRANCH}<div class="g-grid">${d.items.map((p, i) => `
       <article class="g-card">
+        ${stake(i + 1)}
         <div class="g-img"><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="960" height="717" decoding="async"></div>
         <div class="g-body">
           <div class="g-text">
@@ -105,11 +123,106 @@
           </div>
           <p class="g-tags">${dotted(p.tags, esc)}</p>
         </div>
-      </article>`).join('')}</div>`);
+        <span class="plot-turf" aria-hidden="true"></span>
+      </article>`).join('')}</div>${GROUND}</div>`);
     node.addEventListener('click', (e) => {
       const b = e.target.closest('.g-btn');
       if (b) ui.openModal(projectModal(d.items[Number(b.dataset.i)], ui), { returnFocus: b });
     });
+    revealEach(node.querySelectorAll('.g-card'), ui);
+    if (d.marks && d.marks.items && d.marks.items.length) node.appendChild(marks(d.marks, ui));
+    return node;
+  }
+
+  /* ============================================================ Little marks (logos, at the end of the Projects page) */
+  // Text left as a [placeholder] in pages.js is never shown.
+  const filled = (s) => !!s && !/^\s*\[.*\]\s*$/.test(s);
+  // A clearly marked stand-in while a logo file is missing (no `src` yet, or it fails to load).
+  const missing = (label, esc) => `<span class="mk-missing"><span class="mk-missing-name">${esc(label)}</span><span class="mono">logo file needed</span></span>`;
+  const art = (src, alt, label, esc) => (src
+    ? `<img src="${esc(src)}" alt="${esc(alt || '')}" data-missing="${esc(label)}" decoding="async">`
+    : missing(label, esc));
+  function guardImages(node, esc) {
+    node.querySelectorAll('img[data-missing]').forEach((img) => img.addEventListener('error', () => {
+      img.replaceWith(el(missing(img.dataset.missing, esc)));
+    }, { once: true }));
+  }
+  // A logo that comes in two files (Onextap's card front and back): apart at rest, together on hover or click.
+  // `label` names the joined logo for screen readers; leave it empty where something else already does.
+  function pieces(it, esc, { label = '', onDark = false } = {}) {
+    const join = it.join === 'stack' ? 'stack' : 'side';
+    return `<span class="mk-pieces" data-join="${join}"${label ? ` role="img" aria-label="${esc(label)}"` : ''}>${it.pieces.slice(0, 2).map((p, i) =>
+      `<span class="mk-piece mk-piece--${i ? 'b' : 'a'}">${art((onDark && p.srcOnDark) || p.src, '', i ? 'Back' : 'Front', esc)}</span>`).join('')}</span>`;
+  }
+  const face = (it, esc) => (it.pieces ? pieces(it, esc) : art(it.image && it.image.src, '', it.name, esc));
+  // The sign's wooden post, and the little patch of lawn it stands in: grass, tufts and daisies coloured by the mood (pages.css).
+  const POST =`<svg class="mk-post" viewBox="0 0 16 66" width="16" height="66" aria-hidden="true" focusable="false">
+    <path d="M2,0 H14 V54 L8,65 L2,54 Z" fill="#C48A55" stroke="#4A2E1C" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M6,10 V30 M10,36 V50" stroke="#A86E3E" stroke-width="1" stroke-linecap="round"/></svg>`;
+  const GRASS = `<svg class="mk-grass" viewBox="0 0 132 26" width="132" height="26" aria-hidden="true" focusable="false">
+    <ellipse class="mk-mound" cx="66" cy="19" rx="60" ry="6.5"/>
+    <g class="mk-tufts" fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M58,19 l-3,-7 M62,19 l0,-8 M66,19 l3,-7"/><path d="M68,20 l-3,-6 M72,20 l0,-7 M76,20 l3,-6"/>
+      <path d="M22,21 l-3,-7 M26,21 l0,-8 M30,21 l3,-7"/><path d="M100,20 l-3,-7 M104,20 l0,-8 M108,20 l3,-7"/></g>
+    <circle cx="42" cy="18" r="2.6" fill="#F6F3EA"/><circle cx="42" cy="18" r="1" fill="#E3B23C"/>
+    <circle cx="90" cy="22" r="2.6" fill="#F6F3EA"/><circle cx="90" cy="22" r="1" fill="#E3B23C"/></svg>`;
+
+  function marks(m, ui) {
+    const { esc } = ui;
+    const node = el(`<section class="mk" aria-labelledby="mk-title">
+      <div class="mk-head">
+        <h2 class="mk-title" id="mk-title">${esc(m.title)}</h2>
+        ${filled(m.subtitle) ? `<p class="mk-intro">${esc(m.subtitle)}</p>` : ''}
+      </div>
+      <ul class="mk-list">${m.items.map((it, i) => `
+        <li class="mk-item">
+          <button type="button" class="mk-sign" data-mark="${i}" aria-haspopup="dialog" aria-label="${esc(it.name)} logo, view larger">
+            <span class="mk-sway" style="animation-delay:${(-2.3 * i).toFixed(1)}s"><span class="mk-wobble">
+              <span class="mk-board"><span class="mk-face">${face(it, esc)}</span></span>${POST}
+            </span></span>
+            ${GRASS}
+          </button>
+          <h3 class="mk-name">${esc(it.name)}</h3>
+          ${filled(it.for) ? `<p class="mk-for">${esc(it.for)}</p>` : ''}
+          ${filled(it.idea) ? `<p class="mk-idea">${esc(it.idea)}</p>` : ''}
+          ${it.pieces ? '<p class="mk-hint mono">Front and back. Hover or tap to put them together.</p>' : ''}
+        </li>`).join('')}</ul>
+    </section>`);
+    node.addEventListener('click', (e) => {
+      const b = e.target.closest('.mk-sign');
+      if (b) ui.openModal(markBox(m.items[Number(b.dataset.mark)], ui), { returnFocus: b });
+    });
+    guardImages(node, esc);
+    revealOnView(node, node.querySelectorAll('.mk-item'), ui);
+    return node;
+  }
+
+  // The pop-up: the logo large on a light and a dark background, side by side (stacked on phones).
+  function markBox(it, ui) {
+    const { esc } = ui;
+    const img = it.image || {};
+    const pane = (onDark) => `<figure class="lb-pane lb-pane--${onDark ? 'dark' : 'light'}">
+        <div class="lb-art">${it.pieces
+          ? pieces(it, esc, { label: onDark ? '' : (it.alt || `${it.name} logo`), onDark })
+          : art((onDark && img.srcOnDark) || img.src, onDark ? '' : (img.alt || `${it.name} logo`), it.name, esc)}</div>
+        <figcaption class="mono">On ${onDark ? 'dark' : 'light'}</figcaption>
+      </figure>`;
+    const node = el(`<div class="md lb">
+      <div class="md-paper-head"><div class="mono md-kicker">Logo</div><h2 class="md-title md-title--sm" id="modal-title">${esc(it.name)}</h2></div>
+      <div class="lb-panes">${pane(false)}${pane(true)}</div>
+      ${it.pieces ? '<div class="md-end"><button type="button" class="md-tab" data-join-toggle aria-pressed="false">Put the front and back together</button></div>' : ''}
+    </div>`);
+    guardImages(node, esc);
+    if (it.pieces) {
+      const sets = node.querySelectorAll('.mk-pieces');
+      const btn = node.querySelector('[data-join-toggle]');
+      let touched = false;
+      const set = (on) => { sets.forEach((s) => s.classList.toggle('is-joined', on)); btn.setAttribute('aria-pressed', String(on)); };
+      btn.addEventListener('click', () => { touched = true; set(btn.getAttribute('aria-pressed') !== 'true'); });
+      // Opening the pop-up was the click: the two sides come together once it has sprung open.
+      if (ui.reduced()) set(true);
+      else setTimeout(() => { if (!touched && node.isConnected) set(true); }, 450);
+    }
     return node;
   }
 
@@ -282,6 +395,20 @@
         { duration: 220, delay: i * 50, easing: ui.easeOut, fill: 'backwards' }));
     }, { threshold: 0.15 });
     io.observe(section);
+  }
+  // The same rise, but each item waits until it scrolls into view itself (the project plots: a long column on phones).
+  function revealEach(items, ui) {
+    if (ui.reduced() || !('IntersectionObserver' in window)) return;
+    items.forEach((n) => n.classList.add('is-pending'));
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        io.unobserve(e.target);
+        e.target.classList.remove('is-pending');
+        e.target.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 220, delay: i * 50, easing: ui.easeOut, fill: 'backwards' });
+      });
+    }, { threshold: 0.15 });
+    items.forEach((n) => io.observe(n));
   }
 
   /* ============================================================ Field Notes (blog) */

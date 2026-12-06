@@ -1,5 +1,5 @@
 /* Azzah — layouts for the Gallery (projects, ending with the "Little marks" logos), Timeline, About, Papers,
- * Field Notes (blog) and Playground pages, plus the project, paper and logo dialogs. Loaded lazily together with pages.js, which holds all the words.
+ * Field Notes (blog) and Playground pages, the cats easter egg, plus the project, paper and logo dialogs. Loaded lazily together with pages.js, which holds all the words.
  * Each view receives its page data and `ui` from script.js: { esc, go, openModal, closeModal, copy, reduced, easeOut }.
  */
 (() => {
@@ -246,6 +246,23 @@
         <div class="ab-who"><span class="ab-name">${esc(it.title)}</span><span class="ab-role">${esc(it.subtitle || '')}</span></div></div>`).join('')}</div></section>` : '';
   }
 
+  // The easter egg (d.egg): the first whole-word d.egg.word in the paragraphs becomes a real link to its page,
+  // with a small "click it" tip on hover and keyboard focus (styled like the lawn's speech bubbles, pages.css).
+  function aboutParas(d, esc) {
+    const egg = d.egg;
+    let left = !!(egg && egg.word && egg.page);
+    const re = left ? new RegExp(`\\b${egg.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) : null;
+    return d.paragraphs.map((p) => {
+      let html = esc(p);
+      if (left && re.test(html)) {
+        const tip = egg.tip ? `<span class="egg-tip" aria-hidden="true">${esc(egg.tip)}</span>` : '';
+        html = html.replace(re, (w) => `<a class="egg" href="#/${esc(egg.page)}">${w}${tip}</a>`);
+        left = false;
+      }
+      return `<p>${html}</p>`;
+    }).join('');
+  }
+
   function about(d, ui) {
     const { esc } = ui;
     return el(`<div class="ab">
@@ -256,7 +273,7 @@
         </div>
       </div>
       <div class="ab-main">
-        <section class="ab-intro"><h2>${esc(d.heading)}</h2>${d.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+        <section class="ab-intro"><h2>${esc(d.heading)}</h2>${aboutParas(d, esc)}</section>
         <section class="ab-cols">${d.columns.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</section>
         ${branding(d.branding, esc)}
         <div class="ab-actions">${d.actions.map(([label, id, primary]) => primary
@@ -438,6 +455,54 @@
     return node;
   }
 
+  /* ============================================================ Cats (the easter egg behind "cats" on About) */
+  // The orange tabby from the picnic, on its own patch of lawn: a ball of yarn rolls in, it bats it away, round
+  // again (pages.css). The cat is a button: hover, focus or tap it to pet it (happy eyes, a heart, "Purr." read out).
+  // Layers come from characters/src/cat.svg (render.js prints these boxes); transform origins are the pivots.
+  const catImg = (name, x, y, w, h) => `<image href="characters/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  const TUFT = (x, y) => `<path d="M${x - 4},${y}l-2-6M${x},${y}v-7M${x + 4},${y}l2-6"/>`;
+  function cats(d, ui) {
+    const { esc } = ui;
+    const node = el(`<div class="ct">
+      <figure class="ct-stage">
+        <button type="button" class="ct-pet" aria-label="${esc(d.pet)}">
+          <svg class="ct-scene" viewBox="0 16 240 150" width="240" height="150" aria-hidden="true" focusable="false">
+            <ellipse class="ct-mound" cx="120" cy="152" rx="112" ry="12"/>
+            <g class="ct-tufts" fill="none" stroke-width="1.6" stroke-linecap="round">${TUFT(30, 154)}${TUFT(70, 160)}${TUFT(150, 159)}${TUFT(208, 153)}</g>
+            <g class="ct-figs">
+              <g class="ct-tail" style="transform-origin:92.7% 88.5%">${catImg('cat-tail', 28, 100, 41, 52)}</g>
+              <g class="ct-body">${catImg('cat', 54, 82, 67, 72)}</g>
+              <g class="ct-paw" style="transform-origin:50.6% 10.9%">${catImg('cat-paw', 103, 108, 17, 46)}</g>
+              <g class="ct-head" style="transform-origin:46.9% 89.1%">${catImg('cat-head', 89, 41, 49, 55)}
+                <g class="ct-eyes">${catImg('cat-eyes', 100, 66, 26, 13)}</g>
+                <g class="ct-happy">${catImg('cat-happy', 99, 68, 28, 9)}</g>
+              </g>
+              <g transform="translate(172,139)"><g class="ct-yarn">${catImg('cat-yarn', -18, -14, 33, 29)}</g></g>
+            </g>
+            <g transform="translate(128,44) scale(1.3)"><path class="ct-heart" d="M0,4 C-7,-2 -8,-8 -4,-8.6 C-1.8,-9 0,-7.2 0,-5.6 C0,-7.2 1.8,-9 4,-8.6 C8,-8 7,-2 0,4 Z" fill="#E2604B"/></g>
+          </svg>
+        </button>
+        <figcaption class="ct-hint">${esc(d.hint)}</figcaption>
+      </figure>
+      <p class="sr-only" aria-live="polite" data-purr></p>
+      <div class="ab-actions">${d.actions.map(([label, id, primary]) => primary
+        ? `<a class="btn btn--primary" href="#/${esc(id)}"><span>${esc(label)}</span>${ICON.arrow}</a>`
+        : `<a class="btn btn--ghost" href="#/${esc(id)}"><span>${esc(label)}</span></a>`).join('')}</div>
+    </div>`);
+    // A tap (or Enter/Space) pets it for a moment, so touch screens get it too; hover and focus pet it in CSS.
+    const pet = node.querySelector('.ct-pet');
+    const live = node.querySelector('[data-purr]');
+    let timer = 0;
+    pet.addEventListener('click', () => {
+      pet.classList.add('is-petting');
+      clearTimeout(timer);
+      timer = setTimeout(() => pet.classList.remove('is-petting'), 2200);
+      live.textContent = '';
+      requestAnimationFrame(() => { live.textContent = d.purr; });
+    });
+    return node;
+  }
+
   /* ============================================================ Playground */
   function playground(d, ui) {
     const { esc } = ui;
@@ -517,5 +582,5 @@
     return node;
   }
 
-  window.AZZAH_VIEWS = { gallery, timeline, about, papers, notes, playground };
+  window.AZZAH_VIEWS = { gallery, timeline, about, papers, notes, playground, cats };
 })();

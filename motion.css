@@ -85,7 +85,6 @@ html[data-mood="day"] .mi-day,html[data-mood="golden"] .mi-golden,html[data-mood
 .ball,.ball-spin{transform-box:view-box;transform-origin:0 0}
 .ball{animation:ballCircle 7s linear infinite}
 .ball-spin{animation:ballSpin 7s linear infinite}
-.ball-shadow{transform-box:fill-box;transform-origin:center;animation:ballCircle 7s linear infinite}
 @keyframes ballCircle{from{transform:rotate(0deg) translateX(7px) rotate(0deg)}to{transform:rotate(360deg) translateX(7px) rotate(-360deg)}}
 @keyframes ballSpin{to{transform:rotate(360deg)}}
 
@@ -168,12 +167,14 @@ html[data-mood="day"] .mi-day,html[data-mood="golden"] .mi-golden,html[data-mood
 .spot.is-active .hat-tip{animation:hatTip .8s ease-in-out infinite}
 @keyframes hatTip{0%,100%{transform:scale(1.02)}50%{transform:translate(-1px,-2px) rotate(-9deg) scale(1.06)}}
 
-/* ball tosser: squash-and-stretch bounce */
-.spot.is-active .ball{transform-origin:0 17px;animation:ballBounce .8s cubic-bezier(.45,0,.55,1) infinite}
-.spot.is-active .ball-shadow{animation:ballShadow .8s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes ballBounce{0%,100%{transform:translateY(0) scale(1.18,.82)}12%{transform:translateY(-6px) scale(.9,1.12)}50%{transform:translateY(-26px) scale(1,1)}
-  88%{transform:translateY(-5px) scale(.92,1.1)}}
-@keyframes ballShadow{0%,100%{transform:scale(1.1);opacity:1}50%{transform:scale(.7);opacity:.45}}
+/* ball tosser: the ball drops to her hands (squash), and she sends it back up (stretch) */
+.spot.is-active .ball{transform-origin:0 16px;animation:ballBounce .8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes ballBounce{0%,100%{transform:translateY(9px) scale(1.16,.84)}12%{transform:translateY(3px) scale(.9,1.12)}50%{transform:translateY(-20px) scale(1,1)}
+  88%{transform:translateY(4px) scale(.92,1.1)}}
+/* her arms dip to catch the ball and push it back up, on the ball's beat */
+.toss{transform-box:fill-box;transform-origin:50% 92%}
+.spot.is-active .toss{animation:tossArms .8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes tossArms{0%,100%{transform:translateY(1.5px) scaleY(.95)}14%{transform:translateY(-1.5px) scaleY(1.04)}50%{transform:none}}
 
 /* cat person: the cat lifts its head, a heart pops up */
 .cat-head{transform-box:fill-box;transform-origin:50% 100%}
@@ -238,7 +239,7 @@ html.intro .top,html.intro .bottom,html.intro .m-hint,html.intro .edge{opacity:0
 .back svg{transition:transform .25s ease}
 .back:hover svg{transform:translateX(-3px)}
 .mascot{position:absolute;right:4px;bottom:0;width:120px;height:92px;overflow:hidden;pointer-events:none}
-.mascot svg{position:absolute;left:-34px;top:-44px;width:170px;height:auto;transform-origin:50% 80%;animation:peek 4.5s ease-in-out infinite}
+.mascot svg{position:absolute;left:-37px;top:-22px;width:170px;height:auto;transform-origin:50% 80%;animation:peek 4.5s ease-in-out infinite}
 .mascot .wave{animation:waveArm .6s ease-in-out infinite alternate}
 @keyframes peek{0%,100%{transform:translateY(44px) rotate(-6deg)}30%,70%{transform:translateY(0) rotate(3deg)}}
 .page-main{outline:none}

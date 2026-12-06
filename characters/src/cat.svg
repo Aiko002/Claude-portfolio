@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" width="960" height="680" data-scale="4">
+<!-- The cats page (the easter egg behind "cats" on About): an orange tabby, like the one at the picnic, and a ball
+     of yarn. It sits on a ground line at y 150, facing right. Shown at about 2x, so it renders at 4x.
+     Layers: cat-tail (swishes from its base), cat (body, far front leg), cat-paw (near front leg: bats the yarn),
+     cat-head (tilts from the neck), cat-eyes (blink), cat-happy (closed, happy eyes when petted), yarn (rolls).
+     Render with: node characters/src/render.js cat.svg -->
+<defs>
+  <style>
+    .o{stroke:#3A2A22;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+    .ln{fill:none;stroke:#3A2A22;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+    .thin{fill:none;stroke:#3A2A22;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+    .wh{fill:none;stroke:#3A2A22;stroke-width:.7;stroke-linecap:round;opacity:.75}
+    .stripe{fill:none;stroke:#C8742F;stroke-width:2.6;stroke-linecap:round}
+    .tube-o{fill:none;stroke:#3A2A22;stroke-width:9.6;stroke-linecap:round;stroke-linejoin:round}
+    .tube{fill:none;stroke:#E39A4A;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <filter id="ink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="280" height="210" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .23  0 0 0 0 .16  0 0 0 0 .13  0 0 0 .3 -.12" result="speck"/>
+    <feComposite in="speck" in2="d" operator="in" result="speckIn"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="speckIn"/></feMerge>
+  </filter>
+  <clipPath id="yarnClip"><circle cx="172" cy="139" r="11"/></clipPath>
+</defs>
+
+<g data-layer="cat-tail" filter="url(#ink)">
+  <!-- tail, curling round behind; it swishes from its base at 66,146 -->
+  <path class="tube-o" d="M66,146 C50,149 38,142 35,129 C33,119 37,110 44,105"/>
+  <path class="tube" d="M66,146 C50,149 38,142 35,129 C33,119 37,110 44,105"/>
+  <path class="stripe" stroke-width="2.2" d="M52,144.6 L54,149 M41.6,137.4 L37,140 M35.6,124.6 L31,124.4"/>
+  <path fill="#C8742F" d="M38.6,108.6 C40.4,105.8 42.8,103.8 45.6,103 C46.8,104.4 47.2,106.2 46.6,107.8 C44.4,108.4 42.4,109.6 41,111.6 C39.6,111.2 38.8,110 38.6,108.6 Z"/>
+</g>
+
+<g data-layer="cat" filter="url(#ink)">
+  <!-- sitting body: back and haunch on the left, chest on the right -->
+  <path class="o" fill="#E39A4A" d="M76,150 C62,150 55.6,138 58,124 C60.4,108 70,96 84,89.6 C93,85.6 102,84.6 108,87 C115.6,93 118.6,104.6 117.6,118 C116.8,131 114.6,143 113,150 Z"/>
+  <!-- shade under the haunch and belly -->
+  <path fill="#D58A3E" d="M60,136 C63,145 68,149.4 76,149.4 L96,149.4 C94,144 90,141 84,140.4 C74,140 66,139 60,136 Z"/>
+  <!-- white chest -->
+  <path fill="#FBF3E6" d="M106.4,91.4 C112,97.4 115,108 114.2,120 C113.4,131 111.6,141 110.4,149.4 L101,149.4 C101.8,137 101,121 98.6,109 C97.4,101 100.4,94.6 106.4,91.4 Z"/>
+  <path class="thin" d="M104,124 Q105.4,126 104.6,128.4 M108.4,112 Q109.8,114 109,116.4"/>
+  <!-- tabby stripes on the back and haunch -->
+  <path class="stripe" d="M72.6,99.6 Q77.4,103.6 75.6,110 M81.6,93.6 Q86.4,97.8 84.8,104 M91,90 Q94.4,93.8 93.6,98.6 M64.4,114 Q70.4,116.2 70.6,122.4 M61.2,127.4 Q67.6,127.6 69.4,132.6"/>
+  <!-- haunch line and hind paw -->
+  <path class="ln" d="M64.4,136.4 C67,121.4 82,113.4 92.4,121.6 C98.4,126.4 99,138 95.6,149"/>
+  <path class="stripe" d="M76,121.6 Q80.6,124.6 80.2,130.4 M86,120.8 Q89.4,124.4 88.4,129.6"/>
+  <path class="o" fill="#FBF3E6" d="M88.6,148.2 C88.4,144.6 92,143.2 96,143.4 C100.4,143.6 102.4,145.8 102,148.4 C101.6,150.6 98.6,151 95.2,151 C91.6,151 88.8,150.6 88.6,148.2 Z"/>
+  <path class="thin" d="M93.4,148.4 L93.6,150.6 M97.4,148.4 L97.4,150.8"/>
+  <!-- far front leg, beside the near one (that one is its own layer) -->
+  <path class="o" fill="#FBF3E6" d="M100.2,118 L108.6,118 L108.8,145.4 Q108.4,150.6 104.4,150.6 Q100.2,150.6 100.4,146.4 Z"/>
+  <path fill="#F0E4D2" d="M106.4,118.8 L108.2,118.8 L108.3,148.4 Q107.4,149.8 106.4,150 Z"/>
+  <path class="thin" d="M103.2,147.6 L103.2,150.2 M105.8,147.6 L105.8,150.2"/>
+</g>
+
+<g data-layer="cat-paw" filter="url(#ink)">
+  <!-- near front leg: it bats the yarn, swinging forward from the shoulder at 111,113 -->
+  <path class="o" fill="#E39A4A" d="M106.6,112.4 C109.6,110.8 114.8,111.4 116.6,115.6 L117,144 Q116.6,150.6 111.2,150.6 Q106.4,150.4 106.8,146 Z"/>
+  <path class="o" fill="#FBF3E6" d="M106.9,139.6 L116.9,139.6 L117,144 Q116.6,150.6 111.2,150.6 Q106.4,150.4 106.8,146 Z"/>
+  <path class="thin" d="M110.4,147.4 L110.4,150.2 M113.8,147.4 L113.8,150.2"/>
+  <path class="stripe" stroke-width="2.2" d="M107.4,124 Q111.4,123 115.4,124.6 M107.2,131.2 Q111.4,130.4 115.8,131.6"/>
+</g>
+
+<g data-layer="cat-head" filter="url(#ink)">
+  <!-- ears -->
+  <path class="o" fill="#E39A4A" d="M97.4,64.4 L94.4,45.6 L108.4,56.2 Z"/>
+  <path class="o" fill="#E39A4A" d="M117.4,55.8 L130,44.6 L130.6,63 Z"/>
+  <path fill="#EFA9A2" d="M99,61.2 L97.2,50.4 L104.6,56.6 Z M120.6,56 L127.8,49 L128.4,59.6 Z"/>
+  <!-- head, cheeks a little fluffy -->
+  <path class="o" fill="#E39A4A" d="M93.4,74.6 C93.4,62.6 101.8,55 112.6,55 C123.4,55 131.4,62.6 131.4,74.6 C131.4,78.6 133.4,80.2 132.2,83 C130.6,86.6 128,86.8 126.4,88.6 C122.8,91.4 118,92.4 112.6,92.4 C107.2,92.4 102.4,91.4 98.8,88.6 C97.2,86.8 94.6,86.6 93,83 C91.8,80.2 93.4,78.6 93.4,74.6 Z"/>
+  <path fill="#D58A3E" d="M124.6,88.6 C128,86.4 130.6,84 131.4,80.6 C131.6,84.6 129.6,87 126.4,88.6 C124.4,90 121.4,91.2 118.4,91.8 C120.6,91 122.8,89.8 124.6,88.6 Z"/>
+  <!-- forehead stripes -->
+  <path class="stripe" stroke-width="2.2" d="M112.6,57.4 L112.6,63.4 M107.8,58.4 L108.8,63.2 M117.4,58.4 L116.4,63.2"/>
+  <path class="stripe" stroke-width="2" d="M95.4,76.4 L99.8,76.8 M129.6,76.4 L125.2,76.8"/>
+  <!-- muzzle, nose, mouth, blush, whiskers -->
+  <path fill="#FBF3E6" d="M105.6,83 C105.6,78 109.4,75.8 114.8,76.4 C120.2,75.8 124,78 124,83 C124,87.6 120,90.6 114.8,90.6 C109.6,90.6 105.6,87.6 105.6,83 Z"/>
+  <path class="thin" fill="#E58A86" d="M112.6,79.2 L117.2,79.2 L114.9,82 Z"/>
+  <path class="thin" d="M114.9,82 Q115,84.4 112.6,85 M114.9,82 Q115,84.4 117.4,84.8"/>
+  <ellipse fill="#E8907A" opacity=".45" cx="102.6" cy="83.2" rx="3.2" ry="1.7"/>
+  <ellipse fill="#E8907A" opacity=".45" cx="127.2" cy="83.2" rx="3.2" ry="1.7"/>
+  <path class="wh" d="M105.4,82.4 L94.6,80.2 M105.6,85 L95.6,86.4 M124.2,82.4 L135,80.2 M124,85 L134,86.4"/>
+</g>
+
+<g data-layer="cat-eyes" filter="url(#ink)">
+  <!-- open eyes: they blink -->
+  <ellipse fill="#2A1C17" cx="105.4" cy="72.4" rx="2.3" ry="2.9"/>
+  <ellipse fill="#2A1C17" cx="120.6" cy="72.4" rx="2.3" ry="2.9"/>
+  <circle fill="#FFF7E6" cx="106.2" cy="71.4" r=".8"/><circle fill="#FFF7E6" cx="121.4" cy="71.4" r=".8"/>
+</g>
+
+<g data-layer="cat-happy" filter="url(#ink)">
+  <!-- happy, closed eyes (when petted) -->
+  <path class="ln" stroke-width="1.5" d="M102.4,73.4 Q105.4,69.8 108.4,73.4 M117.6,73.4 Q120.6,69.8 123.6,73.4"/>
+</g>
+
+<g data-layer="cat-yarn" filter="url(#ink)">
+  <!-- ball of yarn, centred on 172,139: wound strands and a tucked end -->
+  <circle class="o" fill="#E07A8B" cx="172" cy="139" r="11"/>
+  <g clip-path="url(#yarnClip)" fill="none" stroke="#B9566A" stroke-width="1.1" stroke-linecap="round">
+    <path d="M161,134 Q172,128 183,136 M160.6,139 Q172,132.6 183.4,141 M161.6,144 Q172,137.4 182.4,146"/>
+    <path d="M166,128.6 Q160.4,140 168.6,150.4 M171,128 Q165.6,139.6 174,150.6"/>
+    <path stroke="#F2A3B0" d="M175,129 Q181,134 180.6,142"/>
+  </g>
+  <circle class="ln" cx="172" cy="139" r="11"/>
+  <path class="thin" stroke="#B9566A" d="M163.4,145.6 Q160.4,148.6 157,148.2"/>
+</g>
+</svg>

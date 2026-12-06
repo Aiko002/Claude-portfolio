@@ -6,9 +6,10 @@ A plain HTML/CSS/JS site with no build step. Open `index.html`, or upload the fo
 index.html            markup and the characters, nav, list-view menu, speech bubbles, favicon and Open Graph tags
 links.js              your GitHub, LinkedIn, Instagram and email (the one place to change them)
 pages.js              inner-page content, loaded the first time someone opens a page
-views.js              layouts for the Gallery, Timeline, About, Papers, Field Notes and Playground pages and their pop-ups (loaded with pages.js)
+views.js              layouts for the Gallery, Timeline, About, Papers, Field Notes, Playground and cats pages and their pop-ups (loaded with pages.js)
 pages.css             styles for those pages and pop-ups
 characters/           the lawn's illustrated people (WebP layers: base + the parts that move)
+characters/src/       hand-drawn SVG sources for the child, the ball tosser and the cats-page cat, and render.js, which makes their WebP layers
 images/               header photo, portrait and project thumbnails used by those pages
 styles.css            layout for every screen size (phones, tablets, laptops, PCs), speech bubbles and menu
 motion.css            all animation: moods, idle loops, hover reactions, entrance, list view, transitions, reduced motion
@@ -211,17 +212,18 @@ The site is static, so there is nothing to build and any static host works.
   - Guitar person: strums, with floating notes, and says hi: a bubble beside his face types out his line in step with a quick run of 3–6 cartoon voice blips (made live with Web Audio, quiet, and separate from the sound-effects button). Browsers block audio until the visitor clicks, taps or presses a key somewhere on the page, so the first hover before that is silent. Keyboard focus triggers it too, and screen readers hear the line once. With reduced motion the line appears whole instead of typing.
   - Reader: the book tilts and a page flips.
   - Sunhat: tips her hat.
-  - Ball: squash-and-stretch bounce.
+  - Ball tosser: the ball drops to her hands with a squash and she pushes it back up, her arms dipping on the beat.
   - Cat (on the Writing picnic): lifts its head and a heart pops up.
   - Picnic: she sways.
   - Notebook sketcher (Hobbies): a heart pops up.
-  - Child: waves both arms.
-- **Click a person:** only the four bubble people do something. GitHub, LinkedIn and Instagram open in a new tab. The child zooms the lawn about 3× into them and fades to a soft green, then the Contact page slides up (about 700ms). "Back to the lawn", the browser's back button or Esc reverses it. Pages live at `#/about`, `#/projects`, `#/research`, `#/timeline`, `#/blog`, `#/playground`, `#/socials`, `#/hobbies` and `#/contact`, so they can be linked and bookmarked.
+  - Child: waves, and swings the other arm.
+- **Click a person:** only the four bubble people do something. GitHub, LinkedIn and Instagram open in a new tab. The child zooms the lawn about 3× into them and fades to a soft green, then the Contact page slides up (about 700ms). "Back to the lawn", the browser's back button or Esc reverses it. Pages live at `#/about`, `#/projects`, `#/research`, `#/timeline`, `#/blog`, `#/playground`, `#/socials`, `#/hobbies`, `#/contact` and `#/cats`, so they can be linked and bookmarked.
 - **Sun/moon button (top right):** cycles Day → Golden hour → Night over 1.2s. Golden hour brings warm grass and long diagonal orange-tinted shadows. Night brings teal grass, blue shadows, fireflies and a warm rim light on the characters, and turns the inner pages and pop-ups dark as well (they stay light in Day and Golden hour); switching on an open page fades it over the same 1.2s. The choice is saved; first-time visitors get the mood that matches their local time of day.
 - **Nav and menu:** Home, Gallery and Timeline sit in the top bar of the lawn, next to the sun/moon button, the "creative developer" pill (the About page) and the hamburger. The hamburger (or the L key) opens the list view: the lawn blurs behind a dark scrim and every page appears as a two-column directory; the hamburger turns into an X to close it. Pages opened from the nav or menu fade in, and "Back to the lawn" zooms back out of that page's person (Timeline has none, so it just fades).
 - **Projects page as a lawn:** each project is a plot with a wooden number stake (it wobbles when you hover the card) and grass along its base. The canopy branch hangs in at the top right, and the picnic cat peeks over the last line of grass, tail going. Cards rise in as they scroll into view.
 - **Little marks (logos):** each logo stands on a wooden sign in a patch of lawn that sways a little at rest and wobbles on hover or keyboard focus. Onextap's front and back slide together on hover. Clicking a sign opens it large on a light and a dark background (Esc, the scrim or ✕ closes it, and focus returns to the sign); for Onextap the two sides come together as it opens, with a button to pull them apart again.
-- **Inner pages:** Gallery, Timeline, About, Papers, Field Notes and Playground share a header photo with the same nav; moving between them cross-fades only the title and body. Project and paper details open in a pop-up that springs in like the speech bubbles; Esc or the scrim closes it.
+- **The cat easter egg:** on About, the word "cats" (in "I'm super into cats") is a real link to `#/cats`, with a wavy underline that's always visible. Hover or keyboard focus pops up a small "click it" tip styled like the speech bubbles; touch screens skip the tip and just follow the tap. The cats page has the orange tabby from the picnic on a patch of lawn: a ball of yarn rolls in, the cat watches it, bats it away with a paw and it rolls off, on a 7s loop, while its tail swishes and it blinks. Hover, focus or tap the cat to pet it (happy eyes, a heart, a nuzzle; screen readers hear "Purr."). It isn't in any menu, and "Back to the lawn" zooms out of the picnic. The word, its page and the tip text are `egg` in `pages.js` (About); the cats page's words are `cats` in `pages.js`.
+- **Inner pages:** Gallery, Timeline, About, Papers, Field Notes, Playground and cats share a header photo with the same nav; moving between them cross-fades only the title and body. Project and paper details open in a pop-up that springs in like the speech bubbles; Esc or the scrim closes it.
 - **Touch:** there's no hover on touch screens, so the four speech bubbles stay visible; tap a bubble or its person. Tapping anyone else plays their hover reaction for a moment. The guitarist is the exception: tapping him makes him talk, and his GitHub bubble opens GitHub. On phones held upright the lawn scrolls vertically and the nav moves into the hamburger. See "Screen sizes" for the other layouts.
 - **Reduced motion:** loops, zooms and springs are switched off and only simple fades remain.
 - **Performance:**
@@ -236,3 +238,13 @@ To tune the animations:
 - Loop speeds: the keyframes in `motion.css`.
 - Inner-page colours: the `--g-…` variables at the top of `pages.css` (Day and Golden hour), and the same names in the "Night" block near the end of that file. Every text colour there meets WCAG AA contrast, so recheck if you change them.
 - The guitarist's talking: `BLIP_MS`, `BREATH_MS` and `BASE_HZ` (his voice pitch) in `script.js`; the blip's loudness is the `0.07` in `blip()`. Where his bubble sits: `--kx` / `--ky` on `class="talk"` in `index.html`.
+
+## Redrawing the hand-drawn characters
+
+The waving child, the ball tosser and the cats-page cat are drawn by hand as SVG in `characters/src/` (`child.svg`, `tosser.svg`, `cat.svg`), in the same inked style as the other people: dark brown outlines, flat colour with one shade, pink blush, and a slight wobble and grain baked in by an SVG filter. Each moving part is its own `<g data-layer="name">`. After editing one, render its WebP layers (this needs Playwright: `npm i -D playwright`, then `npx playwright install chromium`):
+
+```bash
+node characters/src/render.js child.svg
+```
+
+It writes `characters/<layer>.webp` for every layer and prints each layer's `x`, `y`, `width` and `height`. Copy those onto the matching `<image>` in `index.html` (the child and the ball tosser) or `views.js` (the cat, in `cats()`). If a layer's size changed, also recheck the `transform-origin` percentages on the groups that pivot: the child's arms, and the cat's tail, paw and head. Each one is the joint's position inside that layer's box.

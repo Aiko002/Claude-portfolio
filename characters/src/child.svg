@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" width="480" height="520">
+<!-- The child waving by the paper plane (Contact). Same 120 × 130 box as the lawn's <svg> for them, where
+     1 unit is 1 px on a desktop lawn, so the proportions sit with the other people on the grass.
+     Layers: child (body, legs, head), child-arm (left arm, swings), child-breathe (shirt, breathes on top),
+     child-wave (right arm, waves), child-plane. Render with: node characters/src/render.js child.svg -->
+<defs>
+  <style>
+    .o{stroke:#3A2A22;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+    .o8{stroke:#3A2A22;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round}
+    .ln{fill:none;stroke:#3A2A22;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+    .thin{fill:none;stroke:#3A2A22;stroke-width:.75;stroke-linecap:round}
+    .tube-o{fill:none;stroke:#3A2A22;stroke-width:6.2;stroke-linecap:round;stroke-linejoin:round}
+    .tube{fill:none;stroke:#F0BE96;stroke-width:4.1;stroke-linecap:round;stroke-linejoin:round}
+    .tube-sh{fill:none;stroke:#DDA47C;stroke-width:1.1;stroke-linecap:round}
+  </style>
+  <!-- hand-inked look: lines wobble a little, and a fine grain sits on the colour -->
+  <filter id="ink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="170" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale=".8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .23  0 0 0 0 .16  0 0 0 0 .13  0 0 0 .3 -.12" result="speck"/>
+    <feComposite in="speck" in2="d" operator="in" result="speckIn"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="speckIn"/></feMerge>
+  </filter>
+  <path id="shirt" d="M42.2,50.4 C44.4,48.6 47,48.2 50,48.8 C53,48.2 55.6,48.6 57.8,50.4 L62.4,57 L59.4,58.8 L59.4,73.6 Q50,75.8 40.6,73.6 L40.6,58.8 L37.6,57 Z"/>
+</defs>
+
+<g data-layer="child" filter="url(#ink)">
+  <!-- legs -->
+  <path class="o" fill="#F0BE96" d="M42,82 L47.6,82 L47.2,112.2 L42.3,112.2 Z"/>
+  <path class="o" fill="#F0BE96" d="M52.4,82 L58,82 L57.7,112.2 L52.8,112.2 Z"/>
+  <path fill="#DDA47C" d="M45.9,82.6 L47.2,82.6 L46.9,111.6 L46,111.6 Z M56.3,82.6 L57.6,82.6 L57.3,111.6 L56.4,111.6 Z"/>
+  <path class="thin" d="M43.6,97.4 Q44.8,98.2 46,97.6 M53.8,97.4 Q55,98.2 56.2,97.6"/>
+  <!-- socks and sneakers, seen a little from above -->
+  <path class="o8" fill="#F6F3EA" d="M42.2,110.6 L47.3,110.6 L47.1,116.4 L42.4,116.4 Z M52.7,110.6 L57.8,110.6 L57.6,116.4 L52.9,116.4 Z"/>
+  <path class="o" fill="#F6F3EA" d="M39.4,120.4 C39.2,117 41.8,115.2 44.4,115.4 C47,115.6 48.6,117.4 48.6,120 C48.6,122.4 46.6,123.6 44,123.6 C41.4,123.6 39.6,122.6 39.4,120.4 Z"/>
+  <path class="o" fill="#F6F3EA" d="M60.6,120.4 C60.8,117 58.2,115.2 55.6,115.4 C53,115.6 51.4,117.4 51.4,120 C51.4,122.4 53.4,123.6 56,123.6 C58.6,123.6 60.4,122.6 60.6,120.4 Z"/>
+  <path fill="#DCD6C6" d="M45.8,116.2 C47.6,116.8 48.6,118.2 48.5,120.2 C48.4,121.8 47.4,122.9 45.8,123.3 C46.8,121 46.8,118.4 45.8,116.2 Z M58.2,116.2 C59.8,117 60.7,118.4 60.5,120.4 C60.4,121.8 59.6,122.8 58.4,123.2 C59.2,121 59.2,118.4 58.2,116.2 Z"/>
+  <path class="thin" d="M39.8,121.4 Q44,123 48.2,121.2 M60.2,121.4 Q56,123 51.8,121.2"/>
+  <path fill="none" stroke="#E2604B" stroke-width=".9" stroke-linecap="round" d="M41.2,118.4 l2.8,.5 M41.4,119.9 l2.6,.4 M58.8,118.4 l-2.8,.5 M58.6,119.9 l-2.6,.4"/>
+  <!-- shorts -->
+  <path class="o" fill="#3E5563" d="M40.8,72.6 L59.2,72.6 L60.4,85.6 L51.6,86 L50,79.6 L48.4,86 L39.6,85.6 Z"/>
+  <path fill="#33475A" d="M55.6,73.2 L58.7,73.2 L59.8,85 L56.8,85.2 Z"/>
+  <path class="thin" d="M50,73 L50,78.6"/>
+  <!-- shirt under the breathing layer, so nothing peeks through as it breathes -->
+  <use href="#shirt" class="o" fill="#EFB43F"/>
+  <!-- neck -->
+  <path class="o" fill="#DDA47C" d="M47.8,44.6 L52.2,44.6 L52.1,49.6 Q50,50.6 47.9,49.6 Z"/>
+  <!-- ears, head -->
+  <ellipse class="o" fill="#F0BE96" cx="41.6" cy="39.4" rx="1.8" ry="2.4"/>
+  <ellipse class="o" fill="#F0BE96" cx="58.4" cy="39.4" rx="1.8" ry="2.4"/>
+  <path class="o" fill="#F0BE96" d="M41.5,37 C41.5,31 45.2,27.6 50,27.6 C54.8,27.6 58.5,31 58.5,37 C58.5,42.6 54.8,46.6 50,46.6 C45.2,46.6 41.5,42.6 41.5,37 Z"/>
+  <path fill="#E2AC84" d="M55.6,43.6 C57.4,42 58.2,39.6 58.3,37.4 C58.8,41 57.4,44.4 54.4,46 Z"/>
+  <!-- hair under the cap -->
+  <path class="o8" fill="#7A4A2C" d="M41.6,35.2 C41.3,38.4 42.1,40.6 43.2,41.4 C43,39.4 43.4,37.6 44.6,36.2 Z"/>
+  <path class="o8" fill="#7A4A2C" d="M58.4,35.2 C58.7,38.4 57.9,40.6 56.8,41.4 C57,39.4 56.6,37.6 55.4,36.2 Z"/>
+  <!-- face -->
+  <ellipse fill="#E8907A" opacity=".5" cx="44.6" cy="42.6" rx="1.9" ry="1.1"/>
+  <ellipse fill="#E8907A" opacity=".5" cx="55.4" cy="42.6" rx="1.9" ry="1.1"/>
+  <ellipse fill="#2A1C17" cx="46.7" cy="39.5" rx=".85" ry="1.1"/>
+  <ellipse fill="#2A1C17" cx="53.3" cy="39.5" rx=".85" ry="1.1"/>
+  <path class="thin" d="M49.6,41.1 Q50.3,41.7 50.7,41.2"/>
+  <path class="o8" fill="#9A3B2E" d="M48,43.1 Q50,43.7 52,43.1 Q51.4,45.4 50,45.4 Q48.6,45.4 48,43.1 Z"/>
+  <path fill="#FFF7E6" d="M48.6,43.5 Q50,43.95 51.4,43.5 L51.2,44 Q50,44.3 48.8,44 Z"/>
+  <!-- cap: teal, brim toward us -->
+  <path class="o" fill="#2E8C8A" d="M41,34.6 C40.6,28.8 44.6,25.2 50,25.2 C55.4,25.2 59.4,28.8 59,34.6 Q50,32.6 41,34.6 Z"/>
+  <path fill="#24706E" d="M55.2,26.8 C57.8,28.6 59.2,31.4 59,34.2 Q57.2,33.6 55.6,33.4 C56.2,31.2 56,28.8 55.2,26.8 Z"/>
+  <path class="thin" d="M50,25.6 L50,32.8 M45.6,26.4 Q44.6,29.6 45,33.2 M54.4,26.4 Q55.4,29.6 55,33.2"/>
+  <path class="o" fill="#2E8C8A" d="M41,34.4 Q50,32 59,34.4 Q60,36.6 57.6,37 Q50,35.4 42.4,37 Q40,36.6 41,34.4 Z"/>
+  <path fill="#24706E" d="M42.8,36.7 Q50,35.1 57.2,36.7 Q50,36.1 42.8,36.7 Z"/>
+  <circle class="o8" fill="#F6F3EA" cx="50" cy="25.3" r="1.2"/>
+</g>
+
+<g data-layer="child-arm" filter="url(#ink)">
+  <!-- left arm, hanging by the shirt; it swings out from the shoulder on hover -->
+  <path class="tube-o" d="M41.8,53.4 Q38.6,60 37.9,66.4 Q37.6,69 37.7,70.8"/>
+  <path class="tube" d="M41.8,53.4 Q38.6,60 37.9,66.4 Q37.6,69 37.7,70.8"/>
+  <path class="tube-sh" d="M40.2,58.8 Q39.1,62.4 39,66"/>
+  <path class="o" fill="#F0BE96" d="M35.6,72.6 C35.2,70.6 36.6,69.4 38.2,69.6 C39.8,69.8 40.4,71.2 40,72.8 C39.6,74.4 38.2,75.2 37,74.8 C36.2,74.4 35.7,73.6 35.6,72.6 Z"/>
+</g>
+
+<g data-layer="child-breathe" filter="url(#ink)">
+  <use href="#shirt" class="o" fill="#EFB43F"/>
+  <path fill="#D99B2B" d="M56.2,50 C56.9,50.1 57.4,50.2 57.8,50.6 L59.2,52.8 L59.2,73.4 Q57.6,74.2 55.8,74.5 C57,66.4 57.4,58.4 56.2,50 Z"/>
+  <path fill="#D99B2B" d="M59.8,53.6 L62,56.9 L59.8,58.3 Z"/>
+  <path class="ln" d="M47.4,48.9 Q50,51.8 52.6,48.9"/>
+  <path class="thin" d="M38.8,55.6 L41,57.2 M61.2,55.6 L59,57.2"/>
+  <!-- a little star on the front -->
+  <path fill="#F6F3EA" d="M50,57.6 l.9,1.8 2,.3 -1.45,1.4 .35,2 -1.8,-.95 -1.8,.95 .35,-2 -1.45,-1.4 2,-.3 Z"/>
+</g>
+
+<g data-layer="child-wave" filter="url(#ink)">
+  <!-- right arm, raised and waving (pivots at the shoulder) -->
+  <path class="tube-o" d="M57.6,53.2 Q61.8,50.8 64.4,47.4 Q66.6,43.2 67.4,37.6"/>
+  <path class="tube" d="M57.6,53.2 Q61.8,50.8 64.4,47.4 Q66.6,43.2 67.4,37.6"/>
+  <path class="tube-sh" d="M61.8,50.4 Q63.6,48.8 64.6,46.8"/>
+  <path class="o" fill="#F0BE96" d="M65.6,35.6 C65,34 65.6,32 66.8,31.6 L67,30.2 C67.1,29.5 68,29.5 68.1,30.2 L68.2,31.3 L69,30.4 C69.4,29.9 70.2,30.3 69.9,30.9 L69.4,32 L70.4,31.7 C71,31.5 71.4,32.2 70.9,32.7 L69.8,33.9 C69.9,35.6 68.9,37.1 67.4,37.3 C66.5,37.4 65.8,36.6 65.6,35.6 Z"/>
+  <path class="thin" d="M72.6,29.6 Q74,31.2 74.2,33.2"/>
+</g>
+
+<g data-layer="child-plane" filter="url(#ink)">
+  <!-- paper plane, gliding -->
+  <path class="o" fill="#FBF7EC" d="M78.6,27.8 L101.6,14.8 L85.6,30.4 Z"/>
+  <path class="o" fill="#DCD6C6" d="M85.6,30.4 L101.6,14.8 L88.4,34.6 Z"/>
+  <path class="thin" d="M83.6,28.8 L101.2,15.2"/>
+</g>
+</svg>

@@ -46,11 +46,12 @@
   // Inner pages, and the person on the lawn each page zooms out to on the way back.
   const PAGE_NAME = {
     about: 'About', projects: 'Projects', research: 'Papers & Publications', contact: 'Contact', timeline: 'Timeline',
-    blog: 'Field Notes', playground: 'Playground', socials: 'Socials', hobbies: 'Hobbies',
+    blog: 'Field Notes', playground: 'Playground', socials: 'Socials', hobbies: 'Hobbies', cats: 'Cats',
   };
   const PAGE_ORIGIN = {                    // Timeline has nobody on the lawn, so it just fades
     about: 'about', projects: 'projects', research: 'papers', contact: 'contact',
     blog: 'blog', playground: 'playground', socials: 'socials', hobbies: 'hobbies',
+    cats: 'blog',                          // the easter egg goes back out through the picnic, where the cat is
   };
   const PAGE_ALIAS = { papers: 'research' };
   const PAGE_IDS = Object.keys(PAGE_NAME);

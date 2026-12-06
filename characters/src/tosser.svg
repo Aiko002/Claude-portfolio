@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" width="680" height="680">
+<!-- The kid tossing the beach ball (Playground). Same 170 × 170 box as the lawn's <svg> for them, where
+     1 unit is 1 px on a desktop lawn, so the proportions sit with the other people on the grass.
+     Layers: tosser (body, legs, head, hair), tosser-arms (both arms up, bob on hover), tosser-breathe (shirt),
+     tosser-ball (the beach ball's panels, centred on 72,35; they spin) and tosser-ballshine (its outline and shine). Render with: node characters/src/render.js tosser.svg -->
+<defs>
+  <style>
+    .o{stroke:#3A2A22;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+    .o8{stroke:#3A2A22;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round}
+    .ln{fill:none;stroke:#3A2A22;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+    .thin{fill:none;stroke:#3A2A22;stroke-width:.75;stroke-linecap:round}
+    .tube-o{fill:none;stroke:#3A2A22;stroke-width:6.3;stroke-linecap:round;stroke-linejoin:round}
+    .tube{fill:none;stroke:#8E5A3A;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+    .tube-sh{fill:none;stroke:#774A2F;stroke-width:1.1;stroke-linecap:round}
+  </style>
+  <filter id="ink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="210" height="210" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale=".8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .23  0 0 0 0 .16  0 0 0 0 .13  0 0 0 .3 -.12" result="speck"/>
+    <feComposite in="speck" in2="d" operator="in" result="speckIn"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="speckIn"/></feMerge>
+  </filter>
+  <path id="tee" d="M64.2,92.4 C66.4,90.6 69,90.2 72,90.8 C75,90.2 77.6,90.6 79.8,92.4 L83.2,89.2 L85.8,93.6 L81.8,97 L81.6,116.4 Q72,118.6 62.4,116.4 L62.2,97 L58.2,93.6 L60.8,89.2 Z"/>
+  <clipPath id="ballClip"><circle cx="114" cy="34" r="15"/></clipPath>
+</defs>
+
+<g data-layer="tosser" filter="url(#ink)">
+  <!-- legs -->
+  <path class="o" fill="#8E5A3A" d="M64,125 L69.8,125 L69.4,153.6 L64.3,153.6 Z"/>
+  <path class="o" fill="#8E5A3A" d="M74.2,125 L80,125 L79.7,153.6 L74.6,153.6 Z"/>
+  <path fill="#774A2F" d="M68,125.6 L69.5,125.6 L69.2,153 L68.2,153 Z M78.3,125.6 L79.7,125.6 L79.4,153 L78.4,153 Z"/>
+  <path class="thin" d="M65.6,139.6 Q66.8,140.4 68,139.8 M75.8,139.6 Q77,140.4 78.2,139.8"/>
+  <!-- socks and sneakers -->
+  <path class="o8" fill="#F6F3EA" d="M64.2,151.4 L69.5,151.4 L69.4,157 L64.3,157 Z M74.5,151.4 L79.8,151.4 L79.7,157 L74.6,157 Z"/>
+  <path class="o" fill="#2F3437" d="M61.6,160.6 C61.4,157.2 64,155.4 66.6,155.6 C69.2,155.8 70.8,157.6 70.8,160.2 C70.8,162.6 68.8,163.8 66.2,163.8 C63.6,163.8 61.8,162.8 61.6,160.6 Z"/>
+  <path class="o" fill="#2F3437" d="M82.4,160.6 C82.6,157.2 80,155.4 77.4,155.6 C74.8,155.8 73.2,157.6 73.2,160.2 C73.2,162.6 75.2,163.8 77.8,163.8 C80.4,163.8 82.2,162.8 82.4,160.6 Z"/>
+  <path fill="#F6F3EA" d="M62.2,161.6 Q66.2,163.2 70.3,161.4 Q69.4,163.6 66.2,163.6 Q63.2,163.6 62.2,161.6 Z M81.8,161.6 Q77.8,163.2 73.7,161.4 Q74.6,163.6 77.8,163.6 Q80.8,163.6 81.8,161.6 Z"/>
+  <path fill="none" stroke="#F6F3EA" stroke-width=".7" stroke-linecap="round" d="M65.2,157.6 l2.2,.3 M65,159 l2.4,.3 M78.8,157.6 l-2.2,.3 M79,159 l-2.4,.3"/>
+  <!-- shorts, cuffs rolled -->
+  <path class="o" fill="#54707B" d="M62.8,115.6 L81.2,115.6 L82.6,129 L73.6,129.4 L72,123 L70.4,129.4 L61.4,129 Z"/>
+  <path fill="#455E68" d="M77.6,116.2 L80.7,116.2 L82,128.4 L79,128.6 Z"/>
+  <path class="thin" d="M72,116 L72,122 M61.7,126.8 L70.9,127.1 M73.1,127.1 L82.3,126.8"/>
+  <use href="#tee" class="o" fill="#E2604B"/>
+  <!-- neck -->
+  <path class="o" fill="#774A2F" d="M69.8,86.4 L74.2,86.4 L74.1,91.4 Q72,92.4 69.9,91.4 Z"/>
+  <!-- two puffs of hair, behind the head -->
+  <circle class="o" fill="#2A1C17" cx="64.6" cy="69.4" r="5.8"/>
+  <circle class="o" fill="#2A1C17" cx="79.4" cy="69.4" r="5.8"/>
+  <path fill="#46302A" d="M60.8,67.6 Q62.2,65 65,65 Q62.6,66.2 61.8,68.6 Z M75.6,67.6 Q77,65 79.8,65 Q77.4,66.2 76.6,68.6 Z"/>
+  <!-- ears, head -->
+  <ellipse class="o" fill="#8E5A3A" cx="63.2" cy="79.6" rx="1.8" ry="2.4"/>
+  <ellipse class="o" fill="#8E5A3A" cx="80.8" cy="79.6" rx="1.8" ry="2.4"/>
+  <path class="o" fill="#8E5A3A" d="M63,78 C63,72 67,68.8 72,68.8 C77,68.8 81,72 81,78 C81,83.8 77,88 72,88 C67,88 63,83.8 63,78 Z"/>
+  <path fill="#774A2F" d="M77.4,85 C79.4,83.4 80.6,80.8 80.8,78.4 C81.4,82.2 79.8,85.8 76.2,87.4 Z"/>
+  <!-- hair over the top, parted, with yellow ties at the puffs -->
+  <path class="o" fill="#2A1C17" d="M62.8,77.4 C62,71.4 66.4,67.8 72,67.8 C77.6,67.8 82,71.4 81.2,77.4 C79.8,75 77.8,73.8 75.6,73.6 C74.4,74.6 73.2,74.8 72,74.4 C70.8,74.8 69.6,74.6 68.4,73.6 C66.2,73.8 64.2,75 62.8,77.4 Z"/>
+  <path fill="#46302A" d="M66,70.8 Q68.6,69 71.6,69.2 Q68.4,70.4 66.8,72 Z"/>
+  <ellipse class="o8" fill="#E3B23C" cx="67.2" cy="71.4" rx="1.5" ry="1.05" transform="rotate(-35 67.2 71.4)"/>
+  <ellipse class="o8" fill="#E3B23C" cx="76.8" cy="71.4" rx="1.5" ry="1.05" transform="rotate(35 76.8 71.4)"/>
+  <!-- face, looking up at the ball -->
+  <ellipse fill="#C2675A" opacity=".5" cx="66.4" cy="82.6" rx="1.9" ry="1.1"/>
+  <ellipse fill="#C2675A" opacity=".5" cx="77.6" cy="82.6" rx="1.9" ry="1.1"/>
+  <ellipse fill="#1E1410" cx="68.5" cy="78.9" rx=".9" ry="1.15"/>
+  <ellipse fill="#1E1410" cx="75.5" cy="78.9" rx=".9" ry="1.15"/>
+  <path class="thin" d="M67.3,76.6 Q68.5,75.9 69.7,76.4 M74.3,76.4 Q75.5,75.9 76.7,76.6"/>
+  <path class="thin" d="M71.6,81 Q72.3,81.6 72.7,81.1"/>
+  <path class="o8" fill="#7E2F26" d="M69.6,83.2 Q72,83.9 74.4,83.2 Q73.8,86.1 72,86.1 Q70.2,86.1 69.6,83.2 Z"/>
+  <path fill="#FFF7E6" d="M70.2,83.6 Q72,84.15 73.8,83.6 L73.6,84.1 Q72,84.5 70.4,84.1 Z"/>
+</g>
+
+<g data-layer="tosser-arms" filter="url(#ink)">
+  <!-- both arms up, hands open: the ball has just left them -->
+  <path class="tube-o" d="M64.6,94.6 Q60,88.8 57.8,82.4 Q55.4,75 54.6,67.4"/>
+  <path class="tube" d="M64.6,94.6 Q60,88.8 57.8,82.4 Q55.4,75 54.6,67.4"/>
+  <path class="tube-sh" d="M61.6,88.4 Q59.8,85.6 58.9,82.4 Q57.4,77.6 56.6,72.6"/>
+  <path class="tube-o" d="M79.4,94.6 Q84,88.8 86.2,82.4 Q88.6,75 89.4,67.4"/>
+  <path class="tube" d="M79.4,94.6 Q84,88.8 86.2,82.4 Q88.6,75 89.4,67.4"/>
+  <path class="tube-sh" d="M83.6,89.6 Q86,86 87.2,82.6 Q89,77 89.9,71.6"/>
+  <path class="o" fill="#8E5A3A" d="M52.6,65.6 C51.8,64 52.4,62 53.6,61.6 L53.8,60.2 C53.9,59.5 54.8,59.5 54.9,60.2 L55,61.3 L55.8,60.4 C56.2,59.9 57,60.3 56.7,60.9 L56.2,62 L57.2,61.7 C57.8,61.5 58.2,62.2 57.7,62.7 L56.6,63.9 C56.7,65.6 55.7,67.1 54.2,67.3 C53.3,67.4 52.8,66.6 52.6,65.6 Z"/>
+  <path class="o" fill="#8E5A3A" d="M91.4,65.6 C92.2,64 91.6,62 90.4,61.6 L90.2,60.2 C90.1,59.5 89.2,59.5 89.1,60.2 L89,61.3 L88.2,60.4 C87.8,59.9 87,60.3 87.3,60.9 L87.8,62 L86.8,61.7 C86.2,61.5 85.8,62.2 86.3,62.7 L87.4,63.9 C87.3,65.6 88.3,67.1 89.8,67.3 C90.7,67.4 91.2,66.6 91.4,65.6 Z"/>
+</g>
+
+<g data-layer="tosser-breathe" filter="url(#ink)">
+  <use href="#tee" class="o" fill="#E2604B"/>
+  <path fill="#C94F3C" d="M78,90.8 C79,91.2 79.4,91.6 79.8,92.4 L81.6,97.2 L81.4,116.2 Q79.6,117 77.8,117.4 C79.2,108.6 79.6,99.6 78,90.8 Z"/>
+  <path fill="#C94F3C" d="M83.4,89.8 L85.3,93.5 L82,96.4 Z"/>
+  <path class="ln" d="M69.4,90.9 Q72,93.8 74.6,90.9"/>
+  <path class="thin" d="M59.4,92.2 L61.6,94.6 M84.6,92.2 L82.4,94.6"/>
+  <!-- a pocket -->
+  <path class="thin" d="M65,99.4 L69.4,99.4 L69.3,103.6 Q67.2,104.4 65.1,103.6 Z"/>
+</g>
+
+<g data-layer="tosser-ball" filter="url(#ink)">
+  <!-- beach ball panels, centred on 72,35 (drawn at 114,34 and moved): this part spins -->
+  <g transform="translate(-42,1)">
+    <g clip-path="url(#ballClip)">
+      <circle cx="114" cy="34" r="15" fill="#F6F3EA"/>
+      <path fill="#E2604B" d="M114,34 L129,34 A15 15 0 0 1 121.5,47 Z"/>
+      <path fill="#2E8C8A" d="M114,34 L106.5,47 A15 15 0 0 1 99,34 Z"/>
+      <path fill="#E3B23C" d="M114,34 L106.5,21 A15 15 0 0 1 121.5,21 Z"/>
+    </g>
+    <path class="thin" d="M114,34 L129,34 M114,34 L121.5,47 M114,34 L106.5,47 M114,34 L99,34 M114,34 L106.5,21 M114,34 L121.5,21"/>
+    <circle class="o8" fill="#F6F3EA" cx="114" cy="34" r="3"/>
+  </g>
+</g>
+
+<g data-layer="tosser-ballshine" filter="url(#ink)">
+  <!-- the ball's outline, shade and shine: these stay put while the panels spin -->
+  <g transform="translate(-42,1)">
+    <path fill="#000" opacity=".12" d="M114,49 A15 15 0 0 0 129,34 Q126,45 114,49 Z"/>
+    <circle class="ln" cx="114" cy="34" r="15"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".85" d="M104.4,27.4 Q106.6,23.6 110.6,22.2"/>
+  </g>
+</g>
+</svg>

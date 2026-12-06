@@ -1,8 +1,9 @@
 /* Inner-page content. Loaded lazily the first time someone opens a page.
  *
  * Pages with a `view` use the full layout (header photo, nav, footer) drawn by views.js:
- *   about (also "creative developer"), projects (also "Gallery"), research (Papers), blog (Field Notes), playground, timeline.
- * `link` / `action` values are page ids: about, projects, research, blog, playground, timeline, socials, hobbies, contact.
+ *   about (also "creative developer"), projects (also "Gallery"), research (Papers), blog (Field Notes), playground, timeline,
+ *   and cats (the easter egg behind the word "cats" on About).
+ * `link` / `action` values are page ids: about, projects, research, blog, playground, timeline, socials, hobbies, contact, cats.
  *
  * The other pages (socials, hobbies, contact) use the simple layout.
  * Everything in [brackets] is a placeholder to replace with your own content.
@@ -29,6 +30,8 @@ window.AZZAH_PAGES = {
       "Research has been another constant. I've explored authentication protocols, organisational digital footprints, disaster communication, and healthcare digital twins, with three research papers across different areas of computer science.",
       "I graduated with a Bachelor of Technology in Computer Science from Amity University Noida in 2026. I'm based in India, and outside of work, I'm super into cats. :)"
     ],
+    // A small easter egg: the first whole-word `word` in the paragraphs above links to `page`, with a `tip` on hover.
+    egg: { word: 'cats', page: 'cats', tip: 'click it' },
     // "What I do": [heading, text]
     columns: [
       ['Product development', 'Ideas are nice. Working products are better. I build full-stack applications and MVPs, handling everything from the initial concept and interface to backend development and deployment.'],
@@ -354,6 +357,17 @@ window.AZZAH_PAGES = {
       title: 'Papergrain & Sun Angle',
       text: 'Adjust afternoon sun angle and paper fiber density across warm cream and olive swatches.',
     },
+  },
+
+  // The easter egg behind "cats" on About (not in any menu). The cat is the one from the picnic on the lawn.
+  cats: {
+    view: 'cats',
+    title: 'You found the cat.',
+    subtitle: "A small detour, since I'm super into cats.",
+    pet: 'Pet the cat',                             // the cat is a button: hover, focus or tap it
+    hint: 'Hover or tap the cat to give it a pet.',
+    purr: 'Purr.',                                  // read out to screen readers when it's petted
+    actions: [['Back to About', 'about']],
   },
 
   socials: {
